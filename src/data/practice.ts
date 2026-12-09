@@ -24,7 +24,7 @@ export const practiceSections: PracticeSection[] = [
     title: "Lick library",
     blurb: "Lines worth stealing, transcribed and filed by key.",
     tint: "#c9a227",
-    cover: { src: "/images/practice/moanin.jpg", album: "Moanin'", artist: "Art Blakey & the Jazz Messengers" },
+    cover: { src: "/images/practice/mingus-ah-um.jpg", album: "Mingus Ah Um", artist: "Charles Mingus" },
   },
   {
     slug: "exercises",
