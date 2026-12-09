@@ -1,0 +1,79 @@
+---
+import Layout from "./Layout.astro";
+import { practiceSections } from "../data/practice";
+
+interface Props {
+  slug: string;
+}
+
+const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
+---
+
+<Layout title={`${section.title} · Practice`} description={section.blurb} noindex>
+  <div class="pt-10">
+    <a href="/practice" class="back-link">← Practice</a>
+
+    <header class="head" style={`--tint: ${section.tint}`}>
+      <div>
+        <span class="num">{section.num}</span>
+        <h1 class="title">{section.title}</h1>
+        <p class="blurb">{section.blurb}</p>
+      </div>
+      <img
+        class="cover"
+        src={section.cover.src}
+        alt={`${section.cover.album} by ${section.cover.artist}`}
+      />
+    </header>
+
+    <div class="empty">
+      <slot>Nothing here yet.</slot>
+    </div>
+  </div>
+
+  <style>
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding: 2rem;
+      border-radius: 1.75rem;
+      background: color-mix(in srgb, var(--tint) 16%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--tint) 22%, var(--border));
+    }
+    .num {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: color-mix(in srgb, var(--tint) 75%, var(--text-strong));
+    }
+    .title {
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0.4rem 0 0.75rem;
+    }
+    .blurb {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .cover {
+      width: clamp(6rem, 22vw, 10rem);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 1.1rem;
+      flex-shrink: 0;
+    }
+    .empty {
+      margin-top: 1.5rem;
+      padding: 3.5rem 1.5rem;
+      border: 1.5px dashed var(--border);
+      border-radius: 1.75rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+  </style>
+</Layout>
