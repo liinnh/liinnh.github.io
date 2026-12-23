@@ -11,10 +11,10 @@ export interface PracticeSection {
 
 export const practiceSections: PracticeSection[] = [
   {
-    slug: "journal",
+    slug: "comping",
     num: "01",
-    title: "Practice journal",
-    blurb: "What I worked on, what clicked, what didn't.",
+    title: "Comping",
+    blurb: "Voicings, rhythms, and ways to back up a tune.",
     tint: "#5b7fd6",
     cover: { src: "/images/practice/kind-of-blue.jpg", album: "Kind of Blue", artist: "Miles Davis" },
   },
