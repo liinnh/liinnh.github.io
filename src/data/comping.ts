@@ -1,3 +1,5 @@
+import { tremolo } from "../lib/tremolo";
+
 // Tunes on /practice/comping. The ABC score drives both the sheet music and the
 // player, so fixing a note here fixes it in both places.
 export interface TunePart {
@@ -68,56 +70,56 @@ export const tunes: Tune[] = [
         id: "intro",
         title: "Intro",
         start: 137,
-        end: 169,
+        end: 164,
         voicings: [
           { chord: "Cm7", left: "C E♭ G B♭", right: "melody" },
           { chord: "F7", left: "F A C E♭", right: "melody" },
           { chord: "F7 E7 E♭7 Dm7", left: "octaves", right: "two notes a sixth apart, sliding down" },
           { chord: "Dm7", left: "D F A C", right: "melody" },
-          { chord: "G7♭9", left: "F A♭ B D", right: "melody in octaves" },
+          { chord: "G7♭9", left: "F A♭ B D", right: "octave tremolos: A♭ G F E♭" },
           { chord: "Em7♭5", left: "E G B♭ D", right: "E G B♭ D" },
           { chord: "Fsus", left: "F octave", right: "E♭ G B♭ D, then C on top" },
-          { chord: "B♭maj9", left: "low B♭", right: "A C D F" },
         ],
         notes: [
           "He talks and stretches the time here, so the rhythm is evened out. The melody is the least certain part.",
-          "From Em7♭5 on, it’s the same ending as the outro.",
+          "On G7♭9 the right hand rocks fast between the two notes of each octave, one beat per octave.",
+          "Em7♭5 to Fsus is the same move as the outro. It resolves to the B♭ that starts the verse.",
         ],
         abc: piano(
           95,
-          `[V:RH] "Cm7"[EGB]4 [gg']2 [dd']2 | z[Gg]4D E=E | "F7"F3/2c/2 dc- c4 |
+          `[V:RH] "Cm7"[EGB]4 [gg']2 [dd']2 | z[Gg]4D E=E | "F7"F2 {c}dc- c4 |
 [V:LH] [C,E,G,B,]8 | z2 [C,E,G,B,]6 | [F,A,CE]8 |
-[V:RH] "F7"[Ec]3/2"E7"[D=B]3/2"Eb7"[_D_B]3/2"Dm7"[CFAc]3/2-[CFAc]2 | "Dm7"z2 [ff']2 (3Fcd (3fgf |
-[V:LH] [F,,F,]3/2[=E,,=E,]3/2[_E,,_E,]3/2[D,,D,]3/2-[D,,D,]2 | [D,F,A,C]8 |
-[V:RH] "G7b9"[_A_a]/[Aa]/[Aa]/z/ z/[Gg]3/2 z/[Ff]/[Ff]/[Ff]/ z/[Ee]/[Ee]/[Ee]/ | "Em7b5"${eighths("[=EGBd]", 8)} |
+[V:RH] "F7"[Ec]3/2"E7"[=D=B]/- [DB]"Eb7"[_D_B]- [DB]/"Dm7"[CFAc]3/2- [CFAc]2 | "Dm7"z2 [ff']2 (3Fcd (3fgf |
+[V:LH] [F,,F,]3/2[=E,,=E,]/- [E,,E,][_E,,_E,]- [E,,E,]/[D,,D,]3/2- [D,,D,]2 | [D,F,A,C]8 |
+[V:RH] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} | "Em7b5"${eighths("[=EGBd]", 8)} |
 [V:LH] [F,_A,=B,D]2 [F,A,B,D]2 [F,A,B,D]2 [F,A,B,D]2 | [=E,G,B,D]8 |
-[V:RH] ${eighths("[=EGBd]", 8)} | "Fsus"${eighths("[EGBd]", 4)} ${eighths("[EGBc]", 4)} |
-[V:LH] [=E,G,B,D]8 | [F,,F,]8 |
-[V:RH] ${eighths("[EGBd]", 6)} [EGBc][EGBc] | "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |]
-[V:LH] [F,,F,]8 | B,,,4 z2 B,,,C,, | D,,4 D,,2 _D,,2 |]
+[V:RH] ${eighths("[=EGBd]", 8)} | "Fsus"${eighths("[EGBd]", 4)} ${eighths("[EGBc]", 4)} | ${eighths("[EGBd]", 6)} [EGBc][EGBc] |]
+[V:LH] [=E,G,B,D]8 | [F,,F,]8 | [F,,F,]8 |]
 `,
         ),
       },
       {
         id: "verse",
         title: "Verse",
-        start: 168,
+        start: 163,
         end: 184,
         voicings: [
-          { chord: "Cm7", left: "C", right: "G B♭ E♭" },
-          { chord: "Fsus", left: "F", right: "G B♭ E♭ (doesn’t move)" },
           { chord: "B♭maj9", left: "low B♭", right: "A C D F" },
           { chord: "Dm7", left: "D", right: "A C F" },
           { chord: "D♭m7", left: "D♭", right: "A♭ B E" },
+          { chord: "Cm7", left: "C", right: "G B♭ E♭" },
+          { chord: "Fsus", left: "F", right: "G B♭ E♭ (doesn’t move)" },
         ],
         notes: [
           "Everything sits lower than in the chorus and leaves more space.",
           "D♭m7 is a passing chord that slides Dm7 back down to Cm7.",
-          "He goes straight into the pre-chorus after six bars. The left-hand rhythm is approximate.",
+          "Eight bars: the same four-bar pattern twice. The left-hand rhythm is approximate.",
         ],
         abc: piano(
           95,
-          `[V:RH] "Cm7"${lowCm}2 z2 z${lowCm}3 | "Fsus"${lowCm}4 ${lowCm}2 ${lowCm}2 |
+          `[V:RH] "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |
+[V:LH] B,,,4 z2 B,,,C,, | D,,4 D,,2 _D,,2 |
+[V:RH] "Cm7"${lowCm}2 z2 z${lowCm}3 | "Fsus"${lowCm}4 ${lowCm}2 ${lowCm}2 |
 [V:LH] C,,4 C,C,, zC, | F,,3F,,- F,,4 |
 [V:RH] "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |
 [V:LH] B,,,4 z2 B,,,C,, | D,,4 D,,2 _D,,2 |

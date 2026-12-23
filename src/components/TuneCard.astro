@@ -80,6 +80,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 <script>
   import abcjs from "abcjs";
   import "abcjs/abcjs-audio.css";
+  import { drawTremolos, playTremolos, toDisplay, toPlayback } from "../lib/tremolo";
 
   const players: any[] = [];
 
@@ -88,7 +89,8 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
     const status = card.querySelector<HTMLElement>(".player-status")!;
     const midi = card.querySelector<HTMLAnchorElement>(".midi")!;
     const frame = card.querySelector<HTMLIFrameElement>("iframe")!;
-    const abc = paper.dataset.abc!;
+    const source = paper.dataset.abc!;
+    const { abc, spots } = toDisplay(source);
 
     card.querySelector(".replay")!.addEventListener("click", () => {
       const url = new URL(frame.src);
@@ -107,12 +109,18 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
       ariaLabel: "Sheet music",
     });
 
+    drawTremolos(paper, tune, spots);
+
     const clear = () =>
       paper.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
 
-    const audio = { chordsOff: true, soundFontUrl: "/audio/piano/" };
+    const audio = {
+      chordsOff: true,
+      soundFontUrl: "/audio/piano/",
+      sequenceCallback: playTremolos(spots),
+    };
 
-    const file = abcjs.synth.getMidiFile(abc, { ...audio, midiOutputType: "binary" }) as unknown as BlobPart[];
+    const file = abcjs.synth.getMidiFile(toPlayback(source), { ...audio, midiOutputType: "binary" }) as unknown as BlobPart[];
     midi.href = URL.createObjectURL(new Blob([file[0]], { type: "audio/midi" }));
     midi.hidden = false;
 
