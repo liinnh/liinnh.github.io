@@ -2,9 +2,10 @@ import type { Tune } from "./tune";
 import { getBusy } from "./tunes/get-busy";
 import { heartburn } from "./tunes/heartburn";
 import { hotInHerre } from "./tunes/hot-in-herre";
+import { more } from "./tunes/more";
 import { probablyUp } from "./tunes/probably-up";
 import { tryTune } from "./tunes/try";
 import { whoeverYouAre } from "./tunes/whoever-you-are";
 
 // Tunes on /practice/comping, in page order.
-export const tunes: Tune[] = [probablyUp, heartburn, hotInHerre, getBusy, tryTune, whoeverYouAre];
+export const tunes: Tune[] = [probablyUp, heartburn, hotInHerre, more, getBusy, tryTune, whoeverYouAre];
