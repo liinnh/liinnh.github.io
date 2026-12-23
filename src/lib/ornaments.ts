@@ -1,4 +1,6 @@
-// Two-note tremolos, which abcjs can't notate. In the data, tremolo("G", "g")
+// Playing styles that abcjs can't notate or doesn't play.
+//
+// Two-note tremolos: in the data, tremolo("G", "g")
 // marks one beat of rocking between two notes. On the page it is drawn as two
 // notes with three short bars between them, and played as fast alternation.
 
@@ -31,11 +33,63 @@ export const toPlayback = (source: string) =>
 const find = (spots: Spot[], note: { startChar: number; endChar: number }) =>
   spots.findIndex((s) => note.startChar < s.end && note.endChar > s.start);
 
-/** abcjs sequenceCallback: abcjs draws tremolos and rolled chords but doesn't play them. */
-export const playOrnaments = (abc: string, spots: Spot[]) => (tracks: any[][]) => {
-  playTremolos(spots, tracks);
-  playRolls(abc, tracks);
-};
+/** Marks a score as swung: put it at the start of `bars`. `late` is where the
+ *  second of two sixteenths falls, as a share of the pair (0.5 straight, 0.67 triplet). */
+export const swing16 = (late: number) => `%swing16 ${late}\n`;
+
+/** abcjs sequenceCallback, for things abcjs draws but plays plainly or not at all.
+ *  `pickup` is the length of an opening part-bar, in whole notes. `loadNotes` is
+ *  called with any notes abcjs doesn't know it needs. */
+export const playOrnaments =
+  (abc: string, spots: Spot[], pickup: number, loadNotes: (notes: any[]) => void) =>
+  (tracks: any[][]) => {
+    playTremolos(spots, tracks);
+    const added = playGlisses(abc, tracks);
+    if (added.length) loadNotes(added);
+    const late = abc.match(/^%swing16 ([\d.]+)/m);
+    if (late) playSwing(Number(late[1]), pickup, tracks);
+    playRolls(abc, tracks);
+  };
+
+/** Move the in-between sixteenths later. Triplets and shorter notes stay put. */
+function playSwing(late: number, pickup: number, tracks: any[][]) {
+  const pair = 1 / 8; // of a whole note
+  const swing = (time: number) => {
+    const at = (time - pickup) / pair;
+    const whole = Math.floor(at + 0.01);
+    return Math.abs(at - whole - 0.5) < 0.01 ? pickup + (whole + late) * pair : time;
+  };
+  for (const note of tracks.flat()) {
+    note.start = swing(note.start);
+    note.end = swing(note.end);
+  }
+}
+
+/** Fill !glissando(! ... !glissando)! with every key between the two notes: the
+ *  black keys if it starts and ends on black keys, otherwise the white ones. */
+function playGlisses(abc: string, tracks: any[][]) {
+  const isBlack = (pitch: number) => [1, 3, 6, 8, 10].includes(pitch % 12);
+  const added: any[] = [];
+  for (const track of tracks)
+    for (let i = track.length - 2; i >= 0; i--) {
+      const from = track[i];
+      const to = track[i + 1];
+      if (!abc.slice(from.startChar, from.endChar).includes("!glissando(!")) continue;
+      const black = isBlack(from.pitch) && isBlack(to.pitch);
+      const step = Math.sign(to.pitch - from.pitch);
+      const keys = [];
+      for (let p = from.pitch; step && p !== to.pitch; p += step)
+        if (p === from.pitch || isBlack(p) === black) keys.push(p);
+      const length = (to.start - from.start) / keys.length;
+      const run = keys.map((pitch, n) => {
+        const start = from.start + n * length;
+        return { ...from, pitch, start, end: start + length };
+      });
+      if (run.length) track.splice(i, 1, ...run);
+      added.push(...run);
+    }
+  return added;
+}
 
 /** Spread each !arpeggio! chord from the bottom up, across both hands. */
 function playRolls(abc: string, tracks: any[][]) {
