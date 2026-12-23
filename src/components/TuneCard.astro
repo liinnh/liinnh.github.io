@@ -1,0 +1,255 @@
+---
+import type { Tune } from "../data/comping";
+
+interface Props {
+  tune: Tune;
+}
+
+const { tune } = Astro.props;
+const { youtubeId, start, end, credit } = tune.video;
+const embed = `https://www.youtube-nocookie.com/embed/${youtubeId}?start=${start}&end=${end}&rel=0&playsinline=1`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+---
+
+<article class="tune" id={tune.id}>
+  <header class="tune-head">
+    <h2 class="tune-title">{tune.title}</h2>
+    <p class="tune-meta">{tune.artist} · {tune.section} · {tune.bpm} bpm</p>
+  </header>
+
+  <div class="tune-grid">
+    <div class="side">
+      <div class="video">
+        <iframe
+          src={embed}
+          title={`${tune.title}, ${tune.section.toLowerCase()} (video clip)`}
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-row">
+        <button type="button" class="replay">Replay clip</button>
+        <a
+          href={`https://www.youtube.com/watch?v=${youtubeId}&t=${start}s`}
+          target="_blank"
+          rel="noopener noreferrer">{clock(start)}–{clock(end)} on YouTube</a
+        >
+      </div>
+
+      <table class="voicings">
+        <thead><tr><th>Chord</th><th>Left</th><th>Right, low to high</th></tr></thead>
+        <tbody>
+          {
+            tune.voicings.map((v) => (
+              <tr>
+                <th scope="row">{v.chord}</th>
+                <td>{v.left}</td>
+                <td>{v.right}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <ul class="notes">
+        {tune.notes.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+
+    <div class="score">
+      <div class="paper" data-abc={tune.abc}></div>
+      <div class="player"></div>
+      <p class="player-status" role="status"></p>
+      <a class="midi" hidden download={`${tune.id}.mid`}>Download MIDI</a>
+    </div>
+  </div>
+  <p class="credit">Transcribed by ear and eye from “{credit}”.</p>
+</article>
+
+<script>
+  import abcjs from "abcjs";
+  import "abcjs/abcjs-audio.css";
+
+  document.querySelectorAll<HTMLElement>(".tune").forEach((card) => {
+    const paper = card.querySelector<HTMLElement>(".paper")!;
+    const status = card.querySelector<HTMLElement>(".player-status")!;
+    const midi = card.querySelector<HTMLAnchorElement>(".midi")!;
+    const frame = card.querySelector<HTMLIFrameElement>("iframe")!;
+    const abc = paper.dataset.abc!;
+
+    card.querySelector(".replay")!.addEventListener("click", () => {
+      const url = new URL(frame.src);
+      url.searchParams.set("autoplay", "1");
+      frame.src = url.href;
+    });
+
+    const [tune] = abcjs.renderAbc(paper, abc, {
+      responsive: "resize",
+      add_classes: true,
+      staffwidth: 640,
+      paddingleft: 0,
+      paddingright: 0,
+      paddingtop: 4,
+      paddingbottom: 4,
+      ariaLabel: "Sheet music",
+    });
+
+    const clear = () =>
+      paper.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
+
+    const audio = { chordsOff: true, soundFontUrl: "/audio/piano/" };
+
+    const file = abcjs.synth.getMidiFile(abc, { ...audio, midiOutputType: "binary" }) as unknown as BlobPart[];
+    midi.href = URL.createObjectURL(new Blob([file[0]], { type: "audio/midi" }));
+    midi.hidden = false;
+
+    if (!abcjs.synth.supportsAudio()) {
+      status.textContent = "This browser can't play the score. You can still download the MIDI.";
+      return;
+    }
+    const control = new abcjs.synth.SynthController();
+    control.load(
+      card.querySelector<HTMLElement>(".player")!,
+      {
+        onEvent: (ev: any) => {
+          clear();
+          ev?.elements?.flat().forEach((n: Element) => n.classList.add("playing"));
+        },
+        onFinished: clear,
+      } as any,
+      { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true }
+    );
+    control.setTune(tune, false, audio as any).catch(() => {
+      status.textContent = "The piano sounds didn't load. Reload the page to try again.";
+    });
+  });
+</script>
+
+<style>
+  .tune {
+    /* wider than the text column so the score fits beside the video */
+    width: min(70rem, calc(100vw - 3rem));
+    margin: 2rem 0 0 50%;
+    transform: translateX(-50%);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    background: var(--surface);
+  }
+  .tune-title {
+    font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .tune-meta {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+  }
+  .tune-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .tune-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+  .video {
+    aspect-ratio: 16 / 9;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .replay {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    color: var(--text-strong);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .replay:hover {
+    border-color: var(--accent);
+  }
+  .voicings {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .voicings th,
+  .voicings td {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .voicings thead th {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .voicings tbody th {
+    font-weight: 600;
+    color: var(--text-strong);
+    white-space: nowrap;
+  }
+  .notes {
+    margin-top: 1rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .paper {
+    color: var(--text-strong);
+  }
+  .paper :global(.playing) {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .player {
+    margin-top: 1rem;
+  }
+  .player :global(.abcjs-inline-audio) {
+    border-radius: 0.75rem;
+  }
+  .player-status:empty {
+    display: none;
+  }
+  .player-status {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .midi {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .midi[hidden] {
+    display: none;
+  }
+  .credit {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>

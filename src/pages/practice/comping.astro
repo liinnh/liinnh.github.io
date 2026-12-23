@@ -1,5 +1,9 @@
 ---
 import PracticePlaceholder from "../../layouts/PracticePlaceholder.astro";
+import TuneCard from "../../components/TuneCard.astro";
+import { tunes } from "../../data/comping";
 ---
 
-<PracticePlaceholder slug="comping" />
+<PracticePlaceholder slug="comping">
+  {tunes.map((tune) => <TuneCard tune={tune} />)}
+</PracticePlaceholder>

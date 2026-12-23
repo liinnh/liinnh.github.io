@@ -26,9 +26,7 @@ const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
       />
     </header>
 
-    <div class="empty">
-      <slot>Nothing here yet.</slot>
-    </div>
+    <slot><div class="empty">Nothing here yet.</div></slot>
   </div>
 
   <style>
