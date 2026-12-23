@@ -38,6 +38,9 @@ export const swing16 = (late: number) => `%swing16 ${late}\n`;
  *  time between notes, in whole notes. Without it, rolls are quick (0.02). */
 export const rollSpeed = (gap: number) => `%rollspeed ${gap}\n`;
 
+/** Holds the pedal for the whole score: put it at the start of `bars`. */
+export const pedal = "%pedal\n";
+
 type Note = {
   cmd: string;
   pitch: number;
@@ -68,6 +71,7 @@ export function addPlaying(tune: any, abc: string, spots: Spot[]) {
       playGraces(graceLength, track);
     });
     playRolls(abc, rollGap, tracks);
+    if (/^%pedal/m.test(abc)) holdPedal(tracks.flat());
 
     sequence.tracks = sequence.tracks.map((t: any[], i: number) => [
       ...t.filter((event) => !isNote(event)),
@@ -75,6 +79,12 @@ export function addPlaying(tune: any, abc: string, spots: Spot[]) {
     ]);
     return sequence;
   };
+}
+
+/** Every note rings until the last one ends. */
+function holdPedal(notes: Note[]) {
+  const end = Math.max(...notes.map((note) => note.start + note.duration));
+  for (const note of notes) note.duration = end - note.start;
 }
 
 /** Grace notes are quick. abcjs gives them half of the note they lead into. */
