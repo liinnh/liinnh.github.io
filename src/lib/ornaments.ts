@@ -31,8 +31,27 @@ export const toPlayback = (source: string) =>
 const find = (spots: Spot[], note: { startChar: number; endChar: number }) =>
   spots.findIndex((s) => note.startChar < s.end && note.endChar > s.start);
 
-/** abcjs sequenceCallback: swap each drawn pair for the fast alternation, in place. */
-export const playTremolos = (spots: Spot[]) => (tracks: any[][]) => {
+/** abcjs sequenceCallback: abcjs draws tremolos and rolled chords but doesn't play them. */
+export const playOrnaments = (abc: string, spots: Spot[]) => (tracks: any[][]) => {
+  playTremolos(spots, tracks);
+  playRolls(abc, tracks);
+};
+
+/** Spread each !arpeggio! chord from the bottom up, across both hands. */
+function playRolls(abc: string, tracks: any[][]) {
+  const gap = 0.02; // of a whole note, per chord tone
+  const chords = new Map<number, any[]>();
+  for (const note of tracks.flat())
+    if (abc.slice(note.startChar, note.endChar).includes("!arpeggio!"))
+      chords.set(note.start, [...(chords.get(note.start) ?? []), note]);
+  for (const notes of chords.values())
+    notes
+      .sort((a, b) => a.pitch - b.pitch)
+      .forEach((note, i) => (note.start += i * gap));
+}
+
+/** Swap each drawn pair for the fast alternation, in place. */
+function playTremolos(spots: Spot[], tracks: any[][]) {
   for (const track of tracks) {
     const out: any[] = [];
     for (let i = 0; i < track.length; i++) {
@@ -52,7 +71,7 @@ export const playTremolos = (spots: Spot[]) => (tracks: any[][]) => {
     }
     track.splice(0, track.length, ...out);
   }
-};
+}
 
 /** Turn the beam over each pair into three short bars that float between the stems. */
 export function drawTremolos(paper: HTMLElement, tune: any, spots: Spot[]) {

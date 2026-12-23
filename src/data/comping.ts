@@ -1,4 +1,4 @@
-import { tremolo } from "../lib/tremolo";
+import { tremolo } from "../lib/ornaments";
 
 // Tunes on /practice/comping. The ABC score drives both the sheet music and the
 // player, so fixing a note here fixes it in both places.
@@ -8,7 +8,8 @@ export interface TunePart {
   /** Clip start and end, in seconds. */
   start: number;
   end: number;
-  voicings: { chord: string; left: string; right: string }[];
+  /** Table rows; a `section` row is a subheading. */
+  voicings: ({ chord: string; left: string; right: string } | { section: string })[];
   notes: string[];
   abc: string;
 }
@@ -23,16 +24,20 @@ export interface Tune {
 }
 
 /** Two-stave piano score: `bars` holds the [V:RH] and [V:LH] lines. */
-const piano = (bpm: number, bars: string) => `X:1
+const piano = (bpm: number, bars: string, feel = "") => `X:1
 M:4/4
 L:1/8
-Q:1/4=${bpm}
+Q:${feel && `"${feel}" `}1/4=${bpm}
 %%MIDI beat 105 95 60 1
 %%score {RH LH}
 V:RH clef=treble
 V:LH clef=bass
 K:Bb
 ${bars}`;
+
+/** Unprinted tempo change for the left hand. abcjs can lose the right hand's
+ *  mark to rounding after a tuplet, which lets the hands drift apart. */
+const quietTempo = (bpm: number) => `[I:printtempo 0][Q:1/4=${bpm}][I:printtempo 1]`;
 
 /** `n` repeated eighth-note chords, beamed in pairs. Accidentals show once. */
 const eighths = (chord: string, n: number) =>
@@ -67,91 +72,63 @@ export const tunes: Tune[] = [
     },
     parts: [
       {
-        id: "intro",
-        title: "Intro",
+        id: "intro-to-pre-chorus",
+        title: "Intro, verse, and pre-chorus",
         start: 137,
-        end: 164,
+        end: 204,
         voicings: [
+          { section: "Intro" },
           { chord: "Cm7", left: "C E♭ G B♭", right: "melody" },
           { chord: "F7", left: "F A C E♭", right: "melody" },
           { chord: "F7 E7 E♭7 Dm7", left: "octaves", right: "two notes a sixth apart, sliding down" },
-          { chord: "Dm7", left: "D F A C", right: "melody" },
+          { chord: "Dm7", left: "D octave, then D F A C", right: "F A C chord, then melody" },
           { chord: "G7♭9", left: "F A♭ B D", right: "octave tremolos: A♭ G F E♭" },
           { chord: "Em7♭5", left: "E G B♭ D", right: "E G B♭ D" },
           { chord: "Fsus", left: "F octave", right: "E♭ G B♭ D, then C on top" },
-        ],
-        notes: [
-          "He talks and stretches the time here, so the rhythm is evened out. The melody is the least certain part.",
-          "On G7♭9 the right hand rocks fast between the two notes of each octave, one beat per octave.",
-          "Em7♭5 to Fsus is the same move as the outro. It resolves to the B♭ that starts the verse.",
-        ],
-        abc: piano(
-          95,
-          `[V:RH] "Cm7"[EGB]4 [gg']2 [dd']2 | z[Gg]4D E=E | "F7"F2 {c}dc- c4 |
-[V:LH] [C,E,G,B,]8 | z2 [C,E,G,B,]6 | [F,A,CE]8 |
-[V:RH] "F7"[Ec]3/2"E7"[=D=B]/- [DB]"Eb7"[_D_B]- [DB]/"Dm7"[CFAc]3/2- [CFAc]2 | "Dm7"z2 [ff']2 (3Fcd (3fgf |
-[V:LH] [F,,F,]3/2[=E,,=E,]/- [E,,E,][_E,,_E,]- [E,,E,]/[D,,D,]3/2- [D,,D,]2 | [D,F,A,C]8 |
-[V:RH] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} | "Em7b5"${eighths("[=EGBd]", 8)} |
-[V:LH] [F,_A,=B,D]2 [F,A,B,D]2 [F,A,B,D]2 [F,A,B,D]2 | [=E,G,B,D]8 |
-[V:RH] ${eighths("[=EGBd]", 8)} | "Fsus"${eighths("[EGBd]", 4)} ${eighths("[EGBc]", 4)} | ${eighths("[EGBd]", 6)} [EGBc][EGBc] |]
-[V:LH] [=E,G,B,D]8 | [F,,F,]8 | [F,,F,]8 |]
-`,
-        ),
-      },
-      {
-        id: "verse",
-        title: "Verse",
-        start: 163,
-        end: 184,
-        voicings: [
+          { section: "Verse" },
           { chord: "B♭maj9", left: "low B♭", right: "A C D F" },
           { chord: "Dm7", left: "D", right: "A C F" },
           { chord: "D♭m7", left: "D♭", right: "A♭ B E" },
           { chord: "Cm7", left: "C", right: "G B♭ E♭" },
           { chord: "Fsus", left: "F", right: "G B♭ E♭ (doesn’t move)" },
+          { section: "Pre-chorus (new chord)" },
+          { chord: "G7♭9", left: "low G", right: "A♭ B D F" },
         ],
         notes: [
-          "Everything sits lower than in the chorus and leaves more space.",
-          "D♭m7 is a passing chord that slides Dm7 back down to Cm7.",
-          "Eight bars: the same four-bar pattern twice. The left-hand rhythm is approximate.",
+          "The intro is slow and free, around 55 bpm, one chord per bar. He stretches it, so treat the written rhythm as a guide. The left hand rolls each chord from the bottom up and holds it.",
+          "The octave tremolos on G7♭9 end the slow part. It’s 95 bpm from the Em7♭5 on.",
+          "The verse sits lower than the chorus and leaves more space: one four-bar pattern, twice. D♭m7 is a passing chord that slides Dm7 down to Cm7.",
+          "In the pre-chorus the right hand hits 1, 2, and the “and” of 3, and the left hand fills in between. It’s the chorus chords in the lower voicings.",
+          "The left-hand rhythm in the verse and pre-chorus is approximate.",
         ],
         abc: piano(
-          95,
-          `[V:RH] "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |
+          55,
+          `[V:RH] [P:Intro] "Cm7"!arpeggio![EGB]2 [gg'][dd'] [Gg]2 DE/=E/ | "F7"F>{c}d c2- c"F7"[Ec] "E7"[=D=B]"Eb7"[_D_B] |
+[V:LH] !arpeggio![C,E,G,B,]8 | !arpeggio![F,A,CE]4- [F,A,CE][F,,F,] [=E,,=E,][_E,,_E,] |
+[V:RH] "Dm7"[CFAc]4 [ff']2 (6:4:6F/c/d/f/g/f/ | [Q:"Moving ahead" 1/4=88] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} |
+[V:LH] [D,,D,]2 !arpeggio![D,F,A,C]6 | ${quietTempo(88)}[F,_A,=B,D]2 [F,A,B,D]2 [F,A,B,D]2 [F,A,B,D]2 |
+[V:RH] [Q:"In time" 1/4=95] "Em7b5"${eighths("[=EGBd]", 8)} | ${eighths("[=EGBd]", 8)} |
+[V:LH] ${quietTempo(95)}[=E,G,B,D]8 | [=E,G,B,D]8 |
+[V:RH] "Fsus"${eighths("[EGBd]", 4)} ${eighths("[EGBc]", 4)} | ${eighths("[EGBd]", 6)} [EGBc][EGBc] |
+[V:LH] [F,,F,]8 | [F,,F,]8 |
+[V:RH] [P:Verse] "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |
 [V:LH] B,,,4 z2 B,,,C,, | D,,4 D,,2 _D,,2 |
 [V:RH] "Cm7"${lowCm}2 z2 z${lowCm}3 | "Fsus"${lowCm}4 ${lowCm}2 ${lowCm}2 |
 [V:LH] C,,4 C,C,, zC, | F,,3F,,- F,,4 |
 [V:RH] "Bbmaj9"${lowBb}4 z2 ${lowBb}2 | "Dm7"[A,CF]4 [A,CF]2 "Dbm7"[_A,=B,=E]2 |
 [V:LH] B,,,4 z2 B,,,C,, | D,,4 D,,2 _D,,2 |
-[V:RH] "Cm7"${lowCm}4 z2 ${lowCm}2 | "Fsus"${lowCm}2 ${lowCm}2 ${lowCm}4 |]
-[V:LH] C,,4 z2 zC, | F,,4 z2 =B,,,2 |]
-`,
-        ),
-      },
-      {
-        id: "pre-chorus",
-        title: "Pre-chorus",
-        start: 183,
-        end: 204,
-        voicings: [
-          { chord: "Cm7", left: "C", right: "G B♭ E♭" },
-          { chord: "Fsus", left: "F", right: "G B♭ E♭ (doesn’t move)" },
-          { chord: "B♭maj9", left: "low B♭", right: "A C D F" },
-          { chord: "G7♭9", left: "low G", right: "A♭ B D F" },
-        ],
-        notes: [
-          "Same chords as the chorus, in the lower voicings.",
-          "The right hand hits 1, 2, and the “and” of 3. The left hand fills in between.",
-        ],
-        abc: piano(
-          95,
-          `[V:RH] "Cm7"${push} | "Fsus"${push} | "Bbmaj9"${lowBb}2 ${lowBb}6 |
-[V:LH] C,,3C, zC,, C,,2 | F,,3F,, zF,,3 | B,,,2 B,,,2 B,,,B,,, B,,,A,,, |
-[V:RH] "G7b9"${lowG} | "Cm7"${push} | "Fsus"${push} |
-[V:LH] G,,,6 =B,,,2 | C,,3C, zC,, C,2 | F,,4 zF,,3 |
+[V:RH] "Cm7"${lowCm}4 z2 ${lowCm}2 | "Fsus"${lowCm}2 ${lowCm}2 ${lowCm}4 |
+[V:LH] C,,4 z2 zC, | F,,4 z2 =B,,,2 |
+[V:RH] [P:Pre-chorus] "Cm7"${push} | "Fsus"${push} |
+[V:LH] C,,3C, zC,, C,,2 | F,,3F,, zF,,3 |
+[V:RH] "Bbmaj9"${lowBb}2 ${lowBb}6 | "G7b9"${lowG} |
+[V:LH] B,,,2 B,,,2 B,,,B,,, B,,,A,,, | G,,,6 =B,,,2 |
+[V:RH] "Cm7"${push} | "Fsus"${push} |
+[V:LH] C,,3C, zC,, C,2 | F,,4 zF,,3 |
 [V:RH] "Bbmaj9"${lowBb}2 ${lowBb}6 | "G7b9"${lowG} |]
 [V:LH] B,,,2 B,,,2 B,,,2 B,,,2 | G,,,6 z[=B,,,=B,,] |]
 `,
+          "Freely",
         ),
       },
       {
