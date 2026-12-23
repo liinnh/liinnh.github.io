@@ -81,7 +81,7 @@ export const tunes: Tune[] = [
           { chord: "Cm7", left: "C E♭ G B♭", right: "melody" },
           { chord: "F7", left: "F A C E♭", right: "melody" },
           { chord: "F7 E7 E♭7 Dm7", left: "octaves", right: "two notes a sixth apart, sliding down" },
-          { chord: "Dm7", left: "D octave, then D F A C", right: "F A C chord, then melody" },
+          { chord: "Dm7", left: "D octave, then D F A C", right: "C F A C, then melody" },
           { chord: "G7♭9", left: "F A♭ B D", right: "octave tremolos: A♭ G F E♭" },
           { chord: "Em7♭5", left: "E G B♭ D", right: "E G B♭ D" },
           { chord: "Fsus", left: "F octave", right: "E♭ G B♭ D, then C on top" },
@@ -95,7 +95,7 @@ export const tunes: Tune[] = [
           { chord: "G7♭9", left: "low G", right: "A♭ B D F" },
         ],
         notes: [
-          "The intro is slow and free, around 55 bpm, one chord per bar. He stretches it, so treat the written rhythm as a guide. The left hand rolls each chord from the bottom up and holds it.",
+          "The intro is slow and free, around 55 bpm, one chord per bar. The melody has a triplet feel, but the F7–E7–E♭7 slide is even. He stretches the time, so treat the written rhythm as a guide. The left hand rolls each chord from the bottom up and holds it.",
           "The octave tremolos on G7♭9 end the slow part. It’s 95 bpm from the Em7♭5 on.",
           "The verse sits lower than the chorus and leaves more space: one four-bar pattern, twice. D♭m7 is a passing chord that slides Dm7 down to Cm7.",
           "In the pre-chorus the right hand hits 1, 2, and the “and” of 3, and the left hand fills in between. It’s the chorus chords in the lower voicings.",
@@ -103,9 +103,9 @@ export const tunes: Tune[] = [
         ],
         abc: piano(
           55,
-          `[V:RH] [P:Intro] "Cm7"!arpeggio![EGB]2 [gg'][dd'] [Gg]2 DE/=E/ | "F7"F>{c}d c2- c"F7"[Ec] "E7"[=D=B]"Eb7"[_D_B] |
+          `[V:RH] [P:Intro] "Cm7"!arpeggio![EGB]2 (3:2:3[gg']2[dd']2[Gg]2- (3:2:4[Gg]DE/=E/ | "F7"(3:2:2F2{c}d c2- c"F7"[Ec] "E7"[=D=B]"Eb7"[_D_B] |
 [V:LH] !arpeggio![C,E,G,B,]8 | !arpeggio![F,A,CE]4- [F,A,CE][F,,F,] [=E,,=E,][_E,,_E,] |
-[V:RH] "Dm7"[CFAc]4 [ff']2 (6:4:6F/c/d/f/g/f/ | [Q:"Moving ahead" 1/4=88] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} |
+[V:RH] "Dm7"[CFAc]2 (3:2:2z2[ff']- (3:2:2[ff']2F (3:2:4{c}d/f/gf | [Q:"Moving ahead" 1/4=88] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} |
 [V:LH] [D,,D,]2 !arpeggio![D,F,A,C]6 | ${quietTempo(88)}[F,_A,=B,D]2 [F,A,B,D]2 [F,A,B,D]2 [F,A,B,D]2 |
 [V:RH] [Q:"In time" 1/4=95] "Em7b5"${eighths("[=EGBd]", 8)} | ${eighths("[=EGBd]", 8)} |
 [V:LH] ${quietTempo(95)}[=E,G,B,D]8 | [=E,G,B,D]8 |
