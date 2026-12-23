@@ -37,6 +37,10 @@ const find = (spots: Spot[], note: { startChar: number; endChar: number }) =>
  *  second of two sixteenths falls, as a share of the pair (0.5 straight, 0.67 triplet). */
 export const swing16 = (late: number) => `%swing16 ${late}\n`;
 
+/** Sets the speed of rolled chords: put it at the start of `bars`. `gap` is the
+ *  time between notes, in whole notes. Without it, rolls are quick (0.02). */
+export const rollSpeed = (gap: number) => `%rollspeed ${gap}\n`;
+
 /** abcjs sequenceCallback, for things abcjs draws but plays plainly or not at all.
  *  `pickup` is the length of an opening part-bar, in whole notes. `loadNotes` is
  *  called with any notes abcjs doesn't know it needs. */
@@ -93,7 +97,7 @@ function playGlisses(abc: string, tracks: any[][]) {
 
 /** Spread each !arpeggio! chord from the bottom up, across both hands. */
 function playRolls(abc: string, tracks: any[][]) {
-  const gap = 0.02; // of a whole note, per chord tone
+  const gap = Number(abc.match(/^%rollspeed ([\d.]+)/m)?.[1] ?? 0.02);
   const chords = new Map<number, any[]>();
   for (const note of tracks.flat())
     if (abc.slice(note.startChar, note.endChar).includes("!arpeggio!"))
