@@ -84,7 +84,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 <script>
   import abcjs from "abcjs";
   import "abcjs/abcjs-audio.css";
-  import { drawTremolos, playOrnaments, toDisplay, toPlayback } from "../lib/ornaments";
+  import { addPlaying, drawTremolos, toDisplay } from "../lib/ornaments";
 
   const players: any[] = [];
 
@@ -114,25 +114,14 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
     });
 
     drawTremolos(paper, tune, spots);
+    addPlaying(tune, abc, spots);
 
     const clear = () =>
       paper.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
 
-    const soundFontUrl = "/audio/piano/";
-    // starting a second player on these notes puts them in abcjs's shared sound cache
-    const loadNotes = (notes: any[]) =>
-      new abcjs.synth.CreateSynth().init({
-        sequence: { tempo: 100, tracks: [notes] },
-        options: { soundFontUrl },
-      } as any);
-    const audio = {
-      chordsOff: true,
-      soundFontUrl,
-      sequenceCallback: playOrnaments(abc, spots, tune.getPickupLength(), loadNotes),
-    };
-
-    const file = abcjs.synth.getMidiFile(toPlayback(source), { ...audio, midiOutputType: "binary" }) as unknown as BlobPart[];
-    midi.href = URL.createObjectURL(new Blob([file[0]], { type: "audio/midi" }));
+    const audio = { chordsOff: true, soundFontUrl: "/audio/piano/" };
+    const file = abcjs.synth.getMidiFile(tune, { ...audio, midiOutputType: "binary" }) as unknown as BlobPart;
+    midi.href = URL.createObjectURL(new Blob([file], { type: "audio/midi" }));
     midi.hidden = false;
 
     if (!abcjs.synth.supportsAudio()) {

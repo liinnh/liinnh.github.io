@@ -8,6 +8,7 @@ type Spot = { start: number; end: number };
 
 const TOKEN = /<<(\S+) (\S+)>>/g;
 const STROKES = 8; // per beat
+const GRACE_SECONDS = 0.09;
 
 export const tremolo = (low: string, high: string) => `<<${low} ${high}>>`;
 
@@ -25,10 +26,6 @@ export function toDisplay(source: string) {
   return { abc, spots };
 }
 
-/** ABC for the MIDI file: each tremolo is written out. */
-export const toPlayback = (source: string) =>
-  source.replace(TOKEN, (_, low, high) => `${low}//${high}//`.repeat(STROKES / 2));
-
 // A note's own range can start earlier, at its chord symbol, so check for overlap.
 const find = (spots: Spot[], note: { startChar: number; endChar: number }) =>
   spots.findIndex((s) => note.startChar < s.end && note.endChar > s.start);
@@ -41,93 +38,126 @@ export const swing16 = (late: number) => `%swing16 ${late}\n`;
  *  time between notes, in whole notes. Without it, rolls are quick (0.02). */
 export const rollSpeed = (gap: number) => `%rollspeed ${gap}\n`;
 
-/** abcjs sequenceCallback, for things abcjs draws but plays plainly or not at all.
- *  `pickup` is the length of an opening part-bar, in whole notes. `loadNotes` is
- *  called with any notes abcjs doesn't know it needs. */
-export const playOrnaments =
-  (abc: string, spots: Spot[], pickup: number, loadNotes: (notes: any[]) => void) =>
-  (tracks: any[][]) => {
-    playTremolos(spots, tracks);
-    const added = playGlisses(abc, tracks);
-    if (added.length) loadNotes(added);
-    const late = abc.match(/^%swing16 ([\d.]+)/m);
-    if (late) playSwing(Number(late[1]), pickup, tracks);
-    playRolls(abc, tracks);
+type Note = {
+  cmd: string;
+  pitch: number;
+  start: number; // whole notes, like duration
+  duration: number;
+  volume: number;
+  startChar: number;
+  endChar: number;
+  style?: string;
+};
+
+/** Teach a tune the things abcjs draws but plays plainly or not at all. Both the
+ *  player and the MIDI file get their notes from setUpAudio. */
+export function addPlaying(tune: any, abc: string, spots: Spot[]) {
+  const setUpAudio = tune.setUpAudio;
+  tune.setUpAudio = (options: any) => {
+    const sequence = setUpAudio.call(tune, options);
+    const late = Number(abc.match(/^%swing16 ([\d.]+)/m)?.[1] ?? 0);
+    const rollGap = Number(abc.match(/^%rollspeed ([\d.]+)/m)?.[1] ?? 0.02);
+    const graceLength = (GRACE_SECONDS * sequence.tempo) / 240;
+
+    const isNote = (event: any) => event.cmd === "note";
+    const tracks: Note[][] = sequence.tracks.map((t: any[]) => t.filter(isNote));
+    tracks.forEach((track) => {
+      playTremolos(spots, track);
+      playGlisses(abc, track);
+      if (late) playSwing(late, tune.getPickupLength(), track);
+      playGraces(graceLength, track);
+    });
+    playRolls(abc, rollGap, tracks);
+
+    sequence.tracks = sequence.tracks.map((t: any[], i: number) => [
+      ...t.filter((event) => !isNote(event)),
+      ...tracks[i].sort((a, b) => a.start - b.start),
+    ]);
+    return sequence;
   };
+}
+
+/** Grace notes are quick. abcjs gives them half of the note they lead into. */
+function playGraces(length: number, track: Note[]) {
+  for (let i = 0; i < track.length; i++) {
+    if (track[i].style !== "grace") continue;
+    const graces = [track[i]];
+    while (track[i + 1]?.style === "grace") graces.push(track[++i]);
+    const last = graces[graces.length - 1];
+    const oldStart = last.start + last.duration;
+    const each = Math.min(length, last.duration);
+    const start = graces[0].start;
+    const newStart = start + each * graces.length;
+    graces.forEach((grace, n) => Object.assign(grace, { start: start + n * each, duration: each }));
+    for (let n = i + 1; track[n] && Math.abs(track[n].start - oldStart) < 1e-6; n++) {
+      track[n].duration += oldStart - newStart;
+      track[n].start = newStart;
+    }
+  }
+}
 
 /** Move the in-between sixteenths later. Triplets and shorter notes stay put. */
-function playSwing(late: number, pickup: number, tracks: any[][]) {
-  const pair = 1 / 8; // of a whole note
+function playSwing(late: number, pickup: number, track: Note[]) {
+  const pair = 1 / 8;
   const swing = (time: number) => {
     const at = (time - pickup) / pair;
     const whole = Math.floor(at + 0.01);
     return Math.abs(at - whole - 0.5) < 0.01 ? pickup + (whole + late) * pair : time;
   };
-  for (const note of tracks.flat()) {
+  for (const note of track) {
+    const end = swing(note.start + note.duration);
     note.start = swing(note.start);
-    note.end = swing(note.end);
+    note.duration = end - note.start;
   }
 }
 
 /** Fill !glissando(! ... !glissando)! with every key between the two notes: the
  *  black keys if it starts and ends on black keys, otherwise the white ones. */
-function playGlisses(abc: string, tracks: any[][]) {
+function playGlisses(abc: string, track: Note[]) {
   const isBlack = (pitch: number) => [1, 3, 6, 8, 10].includes(pitch % 12);
-  const added: any[] = [];
-  for (const track of tracks)
-    for (let i = track.length - 2; i >= 0; i--) {
-      const from = track[i];
-      const to = track[i + 1];
-      if (!abc.slice(from.startChar, from.endChar).includes("!glissando(!")) continue;
-      const black = isBlack(from.pitch) && isBlack(to.pitch);
-      const step = Math.sign(to.pitch - from.pitch);
-      const keys = [];
-      for (let p = from.pitch; step && p !== to.pitch; p += step)
-        if (p === from.pitch || isBlack(p) === black) keys.push(p);
-      const length = (to.start - from.start) / keys.length;
-      const run = keys.map((pitch, n) => {
-        const start = from.start + n * length;
-        return { ...from, pitch, start, end: start + length };
-      });
-      if (run.length) track.splice(i, 1, ...run);
-      added.push(...run);
-    }
-  return added;
+  for (let i = track.length - 2; i >= 0; i--) {
+    const [from, to] = [track[i], track[i + 1]];
+    if (!abc.slice(from.startChar, from.endChar).includes("!glissando(!")) continue;
+    const black = isBlack(from.pitch) && isBlack(to.pitch);
+    const step = Math.sign(to.pitch - from.pitch);
+    const keys: number[] = [];
+    for (let p = from.pitch; step && p !== to.pitch; p += step)
+      if (p === from.pitch || isBlack(p) === black) keys.push(p);
+    const duration = (to.start - from.start) / keys.length;
+    const run = keys.map((pitch, n) => ({ ...from, pitch, start: from.start + n * duration, duration }));
+    if (run.length) track.splice(i, 1, ...run);
+  }
 }
 
 /** Spread each !arpeggio! chord from the bottom up, across both hands. */
-function playRolls(abc: string, tracks: any[][]) {
-  const gap = Number(abc.match(/^%rollspeed ([\d.]+)/m)?.[1] ?? 0.02);
-  const chords = new Map<number, any[]>();
+function playRolls(abc: string, gap: number, tracks: Note[][]) {
+  const chords = new Map<number, Note[]>();
   for (const note of tracks.flat())
     if (abc.slice(note.startChar, note.endChar).includes("!arpeggio!"))
       chords.set(note.start, [...(chords.get(note.start) ?? []), note]);
   for (const notes of chords.values())
     notes
       .sort((a, b) => a.pitch - b.pitch)
-      .forEach((note, i) => (note.start += i * gap));
+      .forEach((note, i) => {
+        note.start += i * gap;
+        note.duration -= i * gap;
+      });
 }
 
-/** Swap each drawn pair for the fast alternation, in place. */
-function playTremolos(spots: Spot[], tracks: any[][]) {
-  for (const track of tracks) {
-    const out: any[] = [];
-    for (let i = 0; i < track.length; i++) {
-      const low = track[i];
-      const high = track[i + 1];
-      const spot = find(spots, low);
-      if (spot < 0 || !high || find(spots, high) !== spot) {
-        out.push(low);
-        continue;
-      }
-      const step = (high.start - low.start) / (STROKES / 2);
-      for (let n = 0; n < STROKES; n++) {
-        const start = low.start + n * step;
-        out.push({ ...(n % 2 ? high : low), start, end: start + step, volume: low.volume });
-      }
-      i++;
-    }
-    track.splice(0, track.length, ...out);
+/** Swap each drawn pair for the fast alternation. */
+function playTremolos(spots: Spot[], track: Note[]) {
+  for (let i = track.length - 2; i >= 0; i--) {
+    const [low, high] = [track[i], track[i + 1]];
+    const spot = find(spots, low);
+    if (spot < 0 || find(spots, high) !== spot) continue;
+    const duration = (high.start - low.start) / (STROKES / 2);
+    const strokes = Array.from({ length: STROKES }, (_, n) => ({
+      ...(n % 2 ? high : low),
+      start: low.start + n * duration,
+      duration,
+      volume: low.volume,
+    }));
+    track.splice(i, 2, ...strokes);
   }
 }
 
