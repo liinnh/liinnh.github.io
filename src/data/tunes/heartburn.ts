@@ -85,10 +85,7 @@ export const heartburn: Tune = {
   title: "The Heartburn Song",
   artist: "Lawrence",
   bpm: 92,
-  video: {
-    youtubeId: "SeWL7tO2AJA",
-    credit: "Lawrence Piano Tutorial Living Room Part One",
-  },
+  youtubeId: "SeWL7tO2AJA", // Lawrence Piano Tutorial Living Room Part One
   parts: [
     {
       id: "groove",

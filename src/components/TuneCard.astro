@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { tune } = Astro.props;
-const { youtubeId, credit } = tune.video;
+const { youtubeId } = tune;
 const embed = (start: number, end: number) =>
   `https://www.youtube-nocookie.com/embed/${youtubeId}?start=${start}&end=${end}&rel=0&playsinline=1`;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -64,7 +64,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
       </section>
     ))
   }
-  <p class="credit">Transcribed by ear and eye from “{credit}”.</p>
 </article>
 
 <style>
@@ -184,10 +183,5 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   }
   .midi[hidden] {
     display: none;
-  }
-  .credit {
-    margin-top: 1.5rem;
-    font-size: 0.8rem;
-    color: var(--text-muted);
   }
 </style>

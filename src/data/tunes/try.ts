@@ -31,10 +31,7 @@ export const tryTune: Tune = {
   title: "Try",
   artist: "Lawrence",
   bpm: 68,
-  video: {
-    youtubeId: "isPraSi1A3A",
-    credit: "Lawrence Piano Tutorial Living Room Part Two",
-  },
+  youtubeId: "isPraSi1A3A", // Lawrence Piano Tutorial Living Room Part Two
   parts: [
     {
       id: "intro",

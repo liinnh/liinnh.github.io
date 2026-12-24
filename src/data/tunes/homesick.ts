@@ -18,10 +18,7 @@ export const homesick: Tune = {
   title: "Homesick",
   artist: "Lawrence",
   bpm: 86,
-  video: {
-    youtubeId: "YiZAZcqyDss",
-    credit: "Lawrence Piano Tutorial Breakfast Part One",
-  },
+  youtubeId: "YiZAZcqyDss", // Lawrence Piano Tutorial Breakfast Part One
   parts: [
     {
       id: "riff",

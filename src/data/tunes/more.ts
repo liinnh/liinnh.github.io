@@ -52,10 +52,7 @@ export const more: Tune = {
   title: "More",
   artist: "Lawrence",
   bpm: 128,
-  video: {
-    youtubeId: "SeWL7tO2AJA",
-    credit: "Lawrence Piano Tutorial Living Room Part One",
-  },
+  youtubeId: "SeWL7tO2AJA", // Lawrence Piano Tutorial Living Room Part One
   parts: [
     {
       id: "intro",

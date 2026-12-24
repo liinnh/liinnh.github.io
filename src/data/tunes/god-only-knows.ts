@@ -13,10 +13,7 @@ export const godOnlyKnows: Tune = {
   title: "God Only Knows",
   artist: "The Beach Boys",
   bpm: 120,
-  video: {
-    youtubeId: "h3zpEvRVqpc",
-    credit: "Lawrence Piano Tutorial Breakfast Part Two",
-  },
+  youtubeId: "h3zpEvRVqpc", // Lawrence Piano Tutorial Breakfast Part Two
   parts: [
     {
       id: "intro-verses",

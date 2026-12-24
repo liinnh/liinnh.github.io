@@ -16,10 +16,7 @@ export const mistyMorning: Tune = {
   title: "Misty Morning",
   artist: "Lawrence",
   bpm: 78,
-  video: {
-    youtubeId: "YiZAZcqyDss",
-    credit: "Lawrence Piano Tutorial Breakfast Part One",
-  },
+  youtubeId: "YiZAZcqyDss", // Lawrence Piano Tutorial Breakfast Part One
   parts: [
     {
       id: "verse",

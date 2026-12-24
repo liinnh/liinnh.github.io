@@ -29,10 +29,7 @@ export const meAndYou: Tune = {
   title: "Me & You",
   artist: "Lawrence",
   bpm: 95,
-  video: {
-    youtubeId: "YiZAZcqyDss",
-    credit: "Lawrence Piano Tutorial Breakfast Part One",
-  },
+  youtubeId: "YiZAZcqyDss", // Lawrence Piano Tutorial Breakfast Part One
   parts: [
     {
       id: "chorus-plain",

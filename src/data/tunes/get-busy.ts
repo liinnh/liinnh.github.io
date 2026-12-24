@@ -23,10 +23,7 @@ export const getBusy: Tune = {
   title: "Get Busy",
   artist: "Sean Paul, as covered by Lawrence",
   bpm: 100,
-  video: {
-    youtubeId: "SeWL7tO2AJA",
-    credit: "Lawrence Piano Tutorial Living Room Part One",
-  },
+  youtubeId: "SeWL7tO2AJA", // Lawrence Piano Tutorial Living Room Part One
   parts: [
     {
       id: "pre-chorus-and-groove",

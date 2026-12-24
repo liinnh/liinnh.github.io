@@ -21,10 +21,7 @@ export const probablyUp: Tune = {
   title: "Probably Up",
   artist: "Lawrence",
   bpm: 95,
-  video: {
-    youtubeId: "SeWL7tO2AJA",
-    credit: "Lawrence Piano Tutorial Living Room Part One",
-  },
+  youtubeId: "SeWL7tO2AJA", // Lawrence Piano Tutorial Living Room Part One
   parts: [
     {
       id: "intro-to-pre-chorus",

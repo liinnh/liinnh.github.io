@@ -30,10 +30,7 @@ export const superficial: Tune = {
   title: "Superficial",
   artist: "Lawrence",
   bpm: 108,
-  video: {
-    youtubeId: "h3zpEvRVqpc",
-    credit: "Lawrence Piano Tutorial Breakfast Part Two",
-  },
+  youtubeId: "h3zpEvRVqpc", // Lawrence Piano Tutorial Breakfast Part Two
   parts: [
     {
       id: "verse",

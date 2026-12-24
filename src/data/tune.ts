@@ -16,6 +16,6 @@ export interface Tune {
   title: string;
   artist: string;
   bpm: number;
-  video: { youtubeId: string; credit: string };
+  youtubeId: string;
   parts: TunePart[];
 }
