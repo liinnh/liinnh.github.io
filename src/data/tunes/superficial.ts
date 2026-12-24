@@ -88,16 +88,14 @@ ${aThenE}
       ],
       notes: [
         "Dmaj9 is where the song first leaves its home chords, he says. He compares it to a chord he likes in Alibi.",
-        "He talks over the last two chords. The score gives each of them two bars, which is a guess.",
+        "He talks over the last two chords, so their length comes from the record: one bar each.",
       ],
       abc: piano(
         108,
         `[V:RH] [P:First chorus]"C#m7"${cSharpMinor}8 | "Emaj7/B"${eMajor}8 | "Amaj9"${aMajor}8 | "F#m9"${fSharpMinor}4 "G#7"${gSharp}4 |
 [V:LH] C,8 | B,,8 | A,,8 | F,,4 G,,4 |
-[V:RH] "Amaj9"${aMajor}8 | "Emaj7"${eMajor}8 | "F#9"${fSharpNine}8- | ${tied(fSharpNine)}8 |
-[V:LH] A,,8 | E,,8 | F,,8- | F,,8 |
-[V:RH] "Dmaj9"${dMajor}8- | ${dMajor}8 |]
-[V:LH] =D,8- | D,8 |]`,
+[V:RH] "Amaj9"${aMajor}8 | "Emaj7"${eMajor}8 | "F#9"${fSharpNine}8 | "Dmaj9"${dMajor}8 |]
+[V:LH] A,,8 | E,,8 | F,,8 | =D,8 |]`,
         "",
         "C#m",
       ),

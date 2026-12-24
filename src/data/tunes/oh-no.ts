@@ -30,7 +30,7 @@ export const ohNo: Tune = {
   id: "oh-no",
   title: "Oh No",
   artist: "Lawrence",
-  bpm: 146,
+  bpm: 73,
   video: {
     youtubeId: "YiZAZcqyDss",
     credit: "Lawrence Piano Tutorial Breakfast Part One",
@@ -50,7 +50,7 @@ export const ohNo: Tune = {
       ],
       notes: [
         "Four chords over two bars, three times. The chords on 1 are short. The ones on the “and” of 2 come early and hold.",
-        "72 is half speed, the way he teaches it. The song itself goes at about 146.",
+        "This is about the speed of the record, which goes at about 73.",
         "On the C/E pickup, his left hand lands just before his right.",
       ],
       abc: piano(
@@ -90,7 +90,7 @@ export const ohNo: Tune = {
       ],
       notes: [
         "The same rhythm as the chorus, with B minor instead of B7. He stops to talk after the first Em7 and again before the turnaround. Those gaps are closed here.",
-        "He teaches the verse at about half speed, then plays the turnaround at full speed.",
+        "The verse is at about the speed of the record. He plays the turnaround about twice as fast, quicker than it goes on the record.",
         "He calls the passing chords E♭ diminished and A♭ half diminished. They’re written as D♯ and G♯ because the bass climbs D, D♯, E, then G♯, A.",
       ],
       abc: piano(
@@ -110,7 +110,7 @@ export const ohNo: Tune = {
     },
     {
       id: "run-through",
-      title: "All together, up to speed",
+      title: "All together, fast",
       start: 1772,
       end: 1786,
       voicings: [
@@ -124,7 +124,7 @@ export const ohNo: Tune = {
       ],
       notes: [
         "Half a chorus, half a verse, and the turnaround in one go while he hums the tune. The turnaround is the same as above, except the G♯ in the bass is an octave.",
-        "He starts at the slow teaching speed and rushes a lot. The score keeps one steady tempo.",
+        "He goes about twice as fast as the record, and rushes. The score keeps one steady tempo.",
         "This time B minor has the F♯ and A on top, and the B7 before Em7 has D♯ in the bass.",
       ],
       abc: piano(
@@ -166,7 +166,7 @@ export const ohNo: Tune = {
       ],
       notes: [
         "Two chords per bar, with the bass walking down to G. He speeds up a little from the C chord on.",
-        "Then he names the chords and, at the end of the clip, plays them plain, faster than the song goes, with a pause after Em7. That pause is closed here.",
+        "Then he names the chords and, at the end of the clip, plays them plain, faster than the fill, with a pause after Em7. That pause is closed here.",
       ],
       abc: piano(
         152,

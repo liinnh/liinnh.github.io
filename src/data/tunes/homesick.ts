@@ -1,4 +1,5 @@
 import { piano } from "../../lib/abc";
+import { swing16 } from "../../lib/ornaments";
 import type { Tune } from "../tune";
 
 // The run is shared: the left thumb plays the Eb before it and the Eb that ends it.
@@ -39,11 +40,11 @@ export const homesick: Tune = {
       notes: [
         "The left thumb plays every E♭ in the riff, and the right hand plays the rest. Each fast run passes from left to right and back.",
         "From bar 3 the left hand jumps down for two low hits, the first a sixteenth before the bar line, then back up for the next E♭. The E♭ and D♭ octaves are out of the picture, so they are read from the sound, and the upper D♭ is a guess.",
-        "The runs are even. The other off-beat sixteenths sit a little late, a light swing that the score and player leave out. He stops after the first chord of bar 6.",
+        "The runs are even. The other off-beat sixteenths swing hard, close to a triplet, as on the record. The score writes them straight and the player swings them. He stops after the first chord of bar 6.",
       ],
       abc: piano(
         86,
-        `[V:RH] ${riff.rh} | ${riff.rh} |
+        `${swing16(0.66)}[V:RH] ${riff.rh} | ${riff.rh} |
 [V:LH] z/E/${riff.lh}E/- | E/E/${riff.lh}${push(low.eb)} |
 [V:RH] "Eb"${riff.rh} | "Eb"${riff.rh} |
 [V:LH] ${hits(low.eb)}${riff.lh}${push(low.eb)} | ${hits(low.eb)}${riff.lh}${push(low.db)} |

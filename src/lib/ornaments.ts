@@ -64,10 +64,11 @@ export function addPlaying(tune: any, abc: string, spots: Spot[]) {
 
     const isNote = (event: any) => event.cmd === "note";
     const tracks: Note[][] = sequence.tracks.map((t: any[]) => t.filter(isNote));
+    const runs = late ? fastRuns(tracks.flat()) : new Set<number>();
     tracks.forEach((track) => {
       playTremolos(spots, track);
       playGlisses(abc, track);
-      if (late) playSwing(late, tune.getPickupLength(), track);
+      if (late) playSwing(late, tune.getPickupLength(), runs, track);
       playGraces(graceLength, track);
     });
     playRolls(abc, rollGap, tracks);
@@ -151,10 +152,19 @@ function playGraces(length: number, track: Note[]) {
   }
 }
 
-/** Move the in-between sixteenths later. Triplets and shorter notes stay put. */
-function playSwing(late: number, pickup: number, track: Note[]) {
+const tick = (time: number) => Math.round(time * 960);
+
+/** Times inside a run of thirty-seconds, which can pass between the hands. */
+function fastRuns(notes: Note[]) {
+  const starts = new Set(notes.filter((n) => n.style !== "grace").map((n) => tick(n.start)));
+  return new Set([...starts].filter((t) => starts.has(t - 30) && starts.has(t + 30)));
+}
+
+/** Move the in-between sixteenths later. Triplets, shorter notes and fast runs stay put. */
+function playSwing(late: number, pickup: number, runs: Set<number>, track: Note[]) {
   const pair = 1 / 8;
   const swing = (time: number) => {
+    if (runs.has(tick(time))) return time;
     const at = (time - pickup) / pair;
     const whole = Math.floor(at + 0.01);
     return Math.abs(at - whole - 0.5) < 0.01 ? pickup + (whole + late) * pair : time;
