@@ -79,6 +79,50 @@ export function addPlaying(tune: any, abc: string, spots: Spot[]) {
     ]);
     return sequence;
   };
+  followTempo(tune);
+}
+
+/** The moving highlight has its own clock, and abcjs gives each bar one tempo
+ *  there. Where the tempo changes inside a bar, move it back to the sound. */
+function followTempo(tune: any) {
+  const setTiming = tune.setTiming;
+  tune.setTiming = (bpm?: number, ...rest: any[]) => {
+    const events: { milliseconds: number }[] = setTiming.call(tune, bpm, ...rest);
+    const scale = bpm ? tune.getBpm() / bpm : 1;
+    const clock = readClock(tune).map((point) => point.map((ms) => ms * scale));
+    for (const event of events) {
+      const next = clock.findIndex(([drawn]) => drawn >= event.milliseconds);
+      const [toDrawn, toHeard] = clock.at(next)!;
+      const [fromDrawn, fromHeard] = clock[next - 1] ?? [0, 0];
+      const share = next < 1 ? 1 : (event.milliseconds - fromDrawn) / (toDrawn - fromDrawn);
+      event.milliseconds = next < 0 ? toHeard : fromHeard + share * (toHeard - fromHeard);
+    }
+    if (events.length) tune.totalTime = events[events.length - 1].milliseconds / 1000;
+    return events;
+  };
+}
+
+/** The end of each note in the top staff, in ms: as highlighted, and as heard. */
+function readClock(tune: any) {
+  const clock = [[0, 0]];
+  let bpm = tune.getBpm();
+  let stretch = 1; // triplets
+  let bar: { beats: number; bpm: number }[] = [];
+  for (const el of tune.lines.flatMap((line: any) => line.staff?.[0]?.voices[0] ?? [])) {
+    if (el.el_type === "tempo") bpm = tune.getBpm(el);
+    if (el.el_type === "note") {
+      if (el.startTriplet) stretch = el.tripletMultiplier;
+      bar.push({ beats: (el.duration * stretch) / tune.getBeatLength(), bpm });
+      if (el.endTriplet) stretch = 1;
+    }
+    if (el.el_type !== "bar") continue;
+    for (const note of bar) {
+      const [drawn, heard] = clock[clock.length - 1];
+      clock.push([drawn + (note.beats * 60000) / bpm, heard + (note.beats * 60000) / note.bpm]);
+    }
+    bar = [];
+  }
+  return clock;
 }
 
 /** Every note rings until the last one ends. */
@@ -87,20 +131,21 @@ function holdPedal(notes: Note[]) {
   for (const note of notes) note.duration = end - note.start;
 }
 
-/** Grace notes are quick. abcjs gives them half of the note they lead into. */
+/** Grace notes are quick. abcjs gives them half of the note they lead into, and
+ *  gets that half wrong after a tempo change, so take the time from the note. */
 function playGraces(length: number, track: Note[]) {
   for (let i = 0; i < track.length; i++) {
     if (track[i].style !== "grace") continue;
     const graces = [track[i]];
     while (track[i + 1]?.style === "grace") graces.push(track[++i]);
-    const last = graces[graces.length - 1];
-    const oldStart = last.start + last.duration;
-    const each = Math.min(length, last.duration);
+    const chord = track[i + 1];
+    if (!chord) continue;
     const start = graces[0].start;
+    const each = Math.min(length, (chord.start - start) / graces.length);
     const newStart = start + each * graces.length;
     graces.forEach((grace, n) => Object.assign(grace, { start: start + n * each, duration: each }));
-    for (let n = i + 1; track[n] && Math.abs(track[n].start - oldStart) < 1e-6; n++) {
-      track[n].duration += oldStart - newStart;
+    for (let n = i + 1; track[n]?.startChar === chord.startChar; n++) {
+      track[n].duration += track[n].start - newStart;
       track[n].start = newStart;
     }
   }
