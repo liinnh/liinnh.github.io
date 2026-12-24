@@ -1,6 +1,7 @@
 import type { Tune } from "./tune";
 import { alibi } from "./tunes/alibi";
 import { cold } from "./tunes/cold";
+import { doNothingWithMe } from "./tunes/do-nothing-with-me";
 import { getBusy } from "./tunes/get-busy";
 import { godOnlyKnows } from "./tunes/god-only-knows";
 import { heartburn } from "./tunes/heartburn";
@@ -35,5 +36,6 @@ export const tunes: Tune[] = [
   ohNo,
   godOnlyKnows,
   playAround,
+  doNothingWithMe,
   cold,
 ];
