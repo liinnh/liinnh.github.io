@@ -35,10 +35,7 @@ export const doNothingWithMe: Tune = {
   title: "Do You Wanna Do Nothing with Me?",
   artist: "Lawrence",
   bpm: 94,
-  video: {
-    youtubeId: "h3zpEvRVqpc",
-    credit: "Lawrence Piano Tutorial Breakfast Part Two",
-  },
+  youtubeId: "h3zpEvRVqpc", // Lawrence Piano Tutorial Breakfast Part Two
   parts: [
     {
       id: "intro-and-verse",

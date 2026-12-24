@@ -46,10 +46,7 @@ export const whoeverYouAre: Tune = {
   title: "Whoever You Are",
   artist: "Lawrence",
   bpm: 87,
-  video: {
-    youtubeId: "isPraSi1A3A",
-    credit: "Lawrence Piano Tutorial Living Room Part Two",
-  },
+  youtubeId: "isPraSi1A3A", // Lawrence Piano Tutorial Living Room Part Two
   parts: [
     {
       id: "verse",

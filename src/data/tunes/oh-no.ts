@@ -31,10 +31,7 @@ export const ohNo: Tune = {
   title: "Oh No",
   artist: "Lawrence",
   bpm: 73,
-  video: {
-    youtubeId: "YiZAZcqyDss",
-    credit: "Lawrence Piano Tutorial Breakfast Part One",
-  },
+  youtubeId: "YiZAZcqyDss", // Lawrence Piano Tutorial Breakfast Part One
   parts: [
     {
       id: "chorus",

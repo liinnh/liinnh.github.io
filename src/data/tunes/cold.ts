@@ -20,10 +20,7 @@ export const cold: Tune = {
   title: "Cold",
   artist: "Lawrence",
   bpm: 62,
-  video: {
-    youtubeId: "h3zpEvRVqpc",
-    credit: "Lawrence Piano Tutorial Breakfast Part Two",
-  },
+  youtubeId: "h3zpEvRVqpc", // Lawrence Piano Tutorial Breakfast Part Two
   parts: [
     {
       id: "verse",
