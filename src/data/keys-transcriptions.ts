@@ -36,7 +36,6 @@ export const genres: Genre[] = [
       heartburn,
       hotInHerre,
       getBusy,
-      meAndYou,
       alibi,
       homesick,
       superficial,
@@ -46,7 +45,7 @@ export const genres: Genre[] = [
   {
     id: "soul-pop",
     title: "Soul & pop",
-    tunes: [more, whoeverYouAre, washAway, ohNo, godOnlyKnows, playAround],
+    tunes: [more, whoeverYouAre, washAway, meAndYou, ohNo, godOnlyKnows, playAround],
   },
   {
     id: "slow",
