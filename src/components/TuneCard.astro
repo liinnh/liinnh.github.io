@@ -1,0 +1,193 @@
+---
+import type { Tune } from "../data/tune";
+
+interface Props {
+  tune: Tune;
+}
+
+const { tune } = Astro.props;
+const { youtubeId, credit } = tune.video;
+const embed = (start: number, end: number) =>
+  `https://www.youtube-nocookie.com/embed/${youtubeId}?start=${start}&end=${end}&rel=0&playsinline=1`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+---
+
+<article class="tune" id={tune.id}>
+  <header class="tune-head">
+    <h2 class="tune-title">{tune.title}</h2>
+    <p class="tune-meta">{tune.artist} · {tune.bpm} bpm</p>
+    <nav class="jump" aria-label={`Parts of ${tune.title}`}>
+      {tune.parts.map((part) => <a href={`#${tune.id}-${part.id}`}>{part.title}</a>)}
+    </nav>
+  </header>
+
+  {
+    tune.parts.map((part) => (
+      <section class="part" id={`${tune.id}-${part.id}`}>
+        <h3 class="part-title">{part.title}</h3>
+        <div class="tune-grid">
+          <div class="side">
+            <div class="video">
+              <iframe
+                src={embed(part.start, part.end)}
+                title={`${tune.title}, ${part.title.toLowerCase()} (video clip)`}
+                loading="lazy"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+            <div class="video-row">
+              <button type="button" class="replay">Replay clip</button>
+              <a
+                href={`https://www.youtube.com/watch?v=${youtubeId}&t=${part.start}s`}
+                target="_blank"
+                rel="noopener noreferrer">{clock(part.start)}–{clock(part.end)} on YouTube</a
+              >
+            </div>
+
+            {
+              part.notes && (
+                <ul class="notes">
+                  {part.notes.map((n) => <li>{n}</li>)}
+                </ul>
+              )
+            }
+          </div>
+
+          <div class="score">
+            <div class="paper" data-abc={part.abc}></div>
+            <div class="player"></div>
+            <p class="player-status" role="status"></p>
+            <a class="midi" hidden download={`${tune.id}-${part.id}.mid`}>Download MIDI</a>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <p class="credit">Transcribed by ear and eye from “{credit}”.</p>
+</article>
+
+<style>
+  .tune {
+    /* wider than the text column so the score fits beside the video */
+    width: min(70rem, calc(100vw - 3rem));
+    margin: 2rem 0 0 50%;
+    transform: translateX(-50%);
+    scroll-margin-top: 5rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    background: var(--surface);
+  }
+  .tune-title {
+    font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .tune-meta {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  .part {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 5rem;
+  }
+  .part-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .tune-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .tune-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+  .video {
+    aspect-ratio: 16 / 9;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .replay {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    color: var(--text-strong);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .replay:hover {
+    border-color: var(--accent);
+  }
+  .notes {
+    margin-top: 1rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .paper {
+    color: var(--text-strong);
+  }
+  .paper :global(.playing) {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .player {
+    margin-top: 1rem;
+  }
+  .player :global(.abcjs-inline-audio) {
+    border-radius: 0.75rem;
+  }
+  .player-status:empty {
+    display: none;
+  }
+  .player-status {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .midi {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .midi[hidden] {
+    display: none;
+  }
+  .credit {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>

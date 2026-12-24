@@ -1,0 +1,113 @@
+import { piano } from "../../lib/abc";
+import type { Tune } from "../tune";
+
+// Right-hand voicings that keep coming back
+const g = "[B,DG]";
+const gAug = "[B,^DG]";
+const g6 = "[B,EG]";
+const b7 = "[A,B,^DFA]";
+const c = "[G,CEG]";
+const f9 = "[G,A,C_EG]";
+const g7 = "[B,D=FG]";
+const c7 = "[G,_B,EG]";
+const em7 = "[B,DEG]";
+const gm7 = "[_B,D=FG]";
+const am7 = "[G,CEG]"; // same keys as C, over A
+
+// Middle section: chord on 1, bass alone just before 4, short chord on 4.
+const fromB7 = {
+  rh: `"B7/D#"${b7}6 ${b7}z | "Em7"${em7}6 ${em7}z | "G7/D"${g7}8 |`,
+  lh: `[^D,,^D,]4- [^D,,^D,][^D,,^D,] z2 | [E,,E,]4- [E,,E,][E,,E,] z2 | D,8 |`,
+};
+const lowAm7 = "[A,,C,E,G,]";
+
+export const playAround: Tune = {
+  id: "play-around",
+  title: "Play Around",
+  artist: "Lawrence",
+  bpm: 104,
+  video: {
+    youtubeId: "h3zpEvRVqpc",
+    credit: "Lawrence Piano Tutorial Breakfast Part Two",
+  },
+  parts: [
+    {
+      id: "verse",
+      title: "Verse",
+      start: 343,
+      end: 396,
+      notes: [
+        "In B7 the thumb covers A and B together.",
+      ],
+      abc: piano(
+        104,
+        `[V:RH] [P:First verse] "G"${g}8 | "Gaug"${gAug}8 | "G6"${g6}8 | "B7"${b7}8 |
+[V:LH] [G,,D,G,]8 | [G,,G,]8 | [G,,G,]8 | [B,,,B,,]8 |
+[V:RH] "C"${c}8 | "F9"${f9}8 | "G"${g}8 | [EGc]2 (3:2:4{_B}=BG/D/[CG] (3_B,=B,[G,D] [E,G,C]/A,/z |
+[V:LH] [C,,C,]8 | [=F,,=F,]8 | [G,,D,G,]6 (3:2:2z2[G,,G,] | z4 z3D, |
+[V:RH] [P:Verse with G7] "G"${g}8 | "Gaug"${gAug}8 | "G6"${g6}8 | "G7"${g7}4 ${g7}2 "B7"${b7}2 |
+[V:LH] [G,,D,G,]8 | [G,,G,]8 | [G,,G,]8 | [G,,,G,,]4 [G,,,G,,]2 [B,,,B,,]2 |
+[V:RH] "C"${c}6 ${c}z | "F9"${f9}8 | "G"${g}8- | ${g}8 |]
+[V:LH] [C,,C,]4- [C,,C,]3/[C,,C,]/ z2 | [=F,,=F,]8 | [G,,D,G,]8- | [G,,D,G,]8 |]
+`,
+        "",
+        "G",
+      ),
+    },
+    {
+      id: "middle",
+      title: "Middle section",
+      start: 403,
+      end: 446,
+      abc: piano(
+        135,
+        `[V:RH] "G7"${g7}2 "G7#9/B"[B,=FG_B]2 | "C7"z2 ${c7}6 | ${fromB7.rh}
+[V:LH] [G,,,G,,]2 [B,,,B,,]2 | z2 [C,,C,]4- [C,,C,][C,,C,] | ${fromB7.lh}
+[V:RH] "C"z2 [G,EG]4 "C7"${c7}z | ${fromB7.rh}]
+[V:LH] z2 [C,,C,]3[C,,C,] z2 | ${fromB7.lh}]
+`,
+        "",
+        "G",
+      ),
+    },
+    {
+      id: "bridge",
+      title: "Bridge",
+      start: 454,
+      end: 493,
+      notes: [
+        "The rhythm of the melody over E♭maj7 is a guess.",
+      ],
+      abc: piano(
+        112,
+        `[V:RH] [P:With the melody] "Ebmaj7"[G_B]4 g/=f/d/c/ c/B3/ | z3 c/_B/- B4 |
+[V:LH] [_E,G,_B,D]8 | [_E,G,_B,D]8 |
+[V:RH] [P:In time] "Ebmaj7"[DG_B]8 | "Gm7"${gm7}8- | ${gm7}6 ${gm7}2 |
+[V:LH] [_E,G,_B,]8 | [G,,G,]8- | [G,,G,]6 [G,,,G,,]2 |
+[V:RH] "Am7"${am7}8- | ${am7}8 | "D7"{=F}[C^FA]8 |]
+[V:LH] [A,,,A,,]8- | [A,,,A,,]8 | D,8 |]
+`,
+        "",
+        "G",
+      ),
+    },
+    {
+      id: "riff",
+      title: "High riff and back to G",
+      start: 557,
+      end: 593,
+      abc: piano(
+        106,
+        `[V:RH] [P:Freely] "Am7"z d'c'_b- b4 | "Am7"z d'c'c' [Bb][Bb]/[Bb]/ [Bb]2 | z4 z2 "Am7"[Aa][Aa] |
+[V:LH] ${lowAm7}8 | ${lowAm7}8- | ${lowAm7}6 ${lowAm7}2 |
+[V:RH] [P:Riff] "D7"=F^FdF A[CFc]3 | "D7"=F^FdF D[CFc]3 |
+[V:LH] [D,F,A,C]4 z4 | [D,F,A,C]4 z4 |
+[V:RH] "Daug"!arpeggio![DF^Ad]8 | "G"{^A}[DGBd]8- | [DGBd]8 |]
+[V:LH] !arpeggio![D,F,^A,]8 | [G,,D,G,]8- | [G,,D,G,]8 |]
+`,
+        "",
+        "G",
+      ),
+    },
+  ],
+};

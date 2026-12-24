@@ -1,0 +1,50 @@
+import { piano } from "../../lib/abc";
+import type { Tune } from "../tune";
+
+// Verse chords, one per bar. The two verses differ only in the third.
+const verseStart = `"F#m7"[=A,CE]8 | "D#dim7"!arpeggio![DF=A=c]8 |`;
+const verseStartLeft = `[F,,F,]8 | !arpeggio![D,F,]8 |`;
+const emaj7 = `"Emaj7"[G,B,DE]8`;
+const emaj9 = `"Emaj9"[F,G,B,D]8`;
+const bmaj9 = "[B,CDFA]8";
+
+export const godOnlyKnows: Tune = {
+  id: "god-only-knows",
+  title: "God Only Knows",
+  artist: "The Beach Boys",
+  bpm: 120,
+  video: {
+    youtubeId: "h3zpEvRVqpc",
+    credit: "Lawrence Piano Tutorial Breakfast Part Two",
+  },
+  parts: [
+    {
+      id: "intro-verses",
+      title: "Intro and verses",
+      start: 161,
+      end: 212,
+      notes: [
+        "There’s no steady beat, so let the melody decide when to move.",
+      ],
+      abc: piano(
+        120,
+        `[V:RH] [P:Intro] "Amaj9/C#"[EG=A]4 "Bm11"[=DEFA]4 | "Amaj9"[=A,B,CEG]4 "E"[G,B,E]4 |
+[V:LH] [C,B,]4 B,,4 | =A,,4 [E,,B,,E,]4 |
+[V:RH] [P:Verse 1] ${verseStart} ${emaj7} | "F#9"[A,EG]8 |
+[V:LH] ${verseStartLeft} [E,,E,]8 | [F,,F,]8 |
+[V:RH] "Bmaj9"${bmaj9} | "A#dim7"[A,CE=G]8 | "Bmaj9"${bmaj9} | "C#9"[^EGBd]8 |
+[V:LH] [B,,F,]8 | A,,8 | [B,,F,]8 | C,8 |
+[V:RH] [P:Title line] ${emaj9} | "Badd9/D#"[CDFB]8 | "C#m7"[EG]8- | [EG]8 |
+[V:LH] [E,,E,]8 | D,8 | [C,B,]8- | [C,B,]8 |
+[V:RH] [P:Verse 2] ${verseStart} ${emaj9} | "F#9"[A,EG]8 |
+[V:LH] ${verseStartLeft} [E,,E,]8 | [F,,F,]8 |
+[V:RH] "Bmaj9"${bmaj9} | "A#dim7"[A,CE=G]8 | "Bmaj9"!arpeggio!${bmaj9} | "C#9"[^EGBd]8 |
+[V:LH] [B,,F,]8 | A,,8 | !arpeggio![B,,F,]8 | C,8 |
+[V:RH] [P:Title line] ${emaj9} | "Badd9/D#"[CDFB]8 | "C#m7"[EG]4 "Badd9/D#"[CDFB]4 | "Emaj9"!arpeggio![DFGB]8 |]
+[V:LH] [E,,E,]8 | D,8 | [C,B,]4 D,4 | !arpeggio![E,G,B,]8 |]`,
+        "Freely",
+        "B",
+      ),
+    },
+  ],
+};

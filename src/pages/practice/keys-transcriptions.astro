@@ -1,0 +1,138 @@
+---
+import PracticePlaceholder from "../../layouts/PracticePlaceholder.astro";
+import TuneCard from "../../components/TuneCard.astro";
+import { genres } from "../../data/keys-transcriptions";
+---
+
+<PracticePlaceholder slug="keys-transcriptions">
+  <div class="tabs" role="tablist" aria-label="Genres">
+    {
+      genres.map((genre, i) => (
+        <button
+          type="button"
+          class="tab"
+          role="tab"
+          id={`tab-${genre.id}`}
+          aria-controls={genre.id}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {genre.title} <span class="count">{genre.tunes.length}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    genres.map((genre, i) => (
+      <div class="panel" role="tabpanel" id={genre.id} aria-labelledby={`tab-${genre.id}`} hidden={i > 0}>
+        <nav aria-label={`${genre.title} songs`}>
+          <ul class="songs">
+            {genre.tunes.map((tune) => (
+              <li>
+                <a href={`#${tune.id}`}>{tune.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {genre.tunes.map((tune) => <TuneCard tune={tune} />)}
+      </div>
+    ))
+  }
+</PracticePlaceholder>
+
+<script>
+  import { drawScores, pauseScores } from "../../lib/scores";
+
+  const tabs = [...document.querySelectorAll<HTMLElement>(".tab")];
+  const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
+
+  function open(panel: HTMLElement) {
+    if (panel.hidden) pauseScores();
+    panels.forEach((p) => (p.hidden = p !== panel));
+    tabs.forEach((tab) => {
+      const selected = tab.getAttribute("aria-controls") === panel.id;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    drawScores(panel);
+  }
+
+  /** The address can name a tab, a song or a part. Open its tab, then go to it. */
+  function openFromAddress() {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const panel = target?.closest<HTMLElement>(".panel");
+    open(panel ?? panels[0]);
+    if (panel && target !== panel) target!.scrollIntoView();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      const id = tab.getAttribute("aria-controls")!;
+      open(document.getElementById(id)!);
+      history.replaceState(null, "", `#${id}`);
+    });
+    tab.addEventListener("keydown", (event) => {
+      const last = tabs.length - 1;
+      const to = {
+        ArrowRight: i === last ? 0 : i + 1,
+        ArrowLeft: i === 0 ? last : i - 1,
+        Home: 0,
+        End: last,
+      }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      tabs[to].focus();
+      tabs[to].click();
+    });
+  });
+
+  window.addEventListener("hashchange", openFromAddress);
+  openFromAddress();
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .tab {
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--surface);
+    color: var(--text-strong);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab:hover {
+    border-color: var(--accent);
+  }
+  .tab[aria-selected="true"] {
+    border-color: var(--text-strong);
+    background: var(--text-strong);
+    color: var(--bg);
+  }
+  .count {
+    margin-left: 0.2rem;
+    font-weight: 500;
+    opacity: 0.65;
+  }
+  .panel {
+    scroll-margin-top: 13rem; /* keeps the tabs in view when the address names one */
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .songs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.5rem;
+    list-style: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+</style>
