@@ -13,6 +13,7 @@ import { more } from "./tunes/more";
 import { ohNo } from "./tunes/oh-no";
 import { playAround } from "./tunes/play-around";
 import { probablyUp } from "./tunes/probably-up";
+import { superficial } from "./tunes/superficial";
 import { tryTune } from "./tunes/try";
 import { washAway } from "./tunes/wash-away";
 import { whereItStartedFrom } from "./tunes/where-it-started-from";
@@ -36,6 +37,7 @@ export const tunes: Tune[] = [
   ohNo,
   godOnlyKnows,
   playAround,
+  superficial,
   doNothingWithMe,
   cold,
 ];
