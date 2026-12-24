@@ -8,6 +8,7 @@ import { hotInHerre } from "./tunes/hot-in-herre";
 import { meAndYou } from "./tunes/me-and-you";
 import { mistyMorning } from "./tunes/misty-morning";
 import { more } from "./tunes/more";
+import { ohNo } from "./tunes/oh-no";
 import { probablyUp } from "./tunes/probably-up";
 import { tryTune } from "./tunes/try";
 import { washAway } from "./tunes/wash-away";
@@ -29,5 +30,6 @@ export const tunes: Tune[] = [
   mistyMorning,
   whereItStartedFrom,
   homesick,
+  ohNo,
   godOnlyKnows,
 ];
