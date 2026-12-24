@@ -188,15 +188,29 @@ function playGlisses(abc: string, track: Note[]) {
 function playRolls(abc: string, gap: number, tracks: Note[][]) {
   const chords = new Map<number, Note[]>();
   for (const note of tracks.flat())
-    if (abc.slice(note.startChar, note.endChar).includes("!arpeggio!"))
+    if (note.style !== "grace" && abc.slice(note.startChar, note.endChar).includes("!arpeggio!"))
       chords.set(note.start, [...(chords.get(note.start) ?? []), note]);
-  for (const notes of chords.values())
+  for (const [start, notes] of chords) {
     notes
       .sort((a, b) => a.pitch - b.pitch)
       .forEach((note, i) => {
         note.start += i * gap;
         note.duration -= i * gap;
       });
+    for (const track of tracks) delayGraces(track, start, notes.length * gap);
+  }
+}
+
+/** A grace note over the other hand's roll waits for the roll, and so does its chord. */
+function delayGraces(track: Note[], start: number, wait: number) {
+  let i = track.findIndex((note) => note.style === "grace" && note.start === start);
+  if (i < 0) return;
+  for (; track[i].style === "grace"; i++) track[i].start += wait;
+  const { startChar } = track[i];
+  for (; track[i]?.startChar === startChar; i++) {
+    track[i].start += wait;
+    track[i].duration -= wait;
+  }
 }
 
 /** Swap each drawn pair for the fast alternation. */
