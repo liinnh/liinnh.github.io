@@ -25,39 +25,32 @@ export interface Genre {
   tunes: Tune[];
 }
 
-// Tabs on /practice/keys-transcriptions, with their tunes in page order.
+// Tabs on /practice/keys-transcriptions, with their tunes in page order. Songs are
+// sorted by how the record sounds, not by the piano part alone.
 export const genres: Genre[] = [
   {
-    id: "funky",
-    title: "Funky",
+    id: "funk",
+    title: "Funk",
     tunes: [
       probablyUp,
       heartburn,
       hotInHerre,
-      more,
       getBusy,
+      meAndYou,
       alibi,
       homesick,
+      superficial,
       doNothingWithMe,
     ],
   },
   {
     id: "soul-pop",
     title: "Soul & pop",
-    tunes: [
-      whoeverYouAre,
-      washAway,
-      meAndYou,
-      whereItStartedFrom,
-      ohNo,
-      godOnlyKnows,
-      playAround,
-      superficial,
-    ],
+    tunes: [more, whoeverYouAre, washAway, ohNo, godOnlyKnows, playAround],
   },
   {
-    id: "ballads",
-    title: "Ballads",
-    tunes: [tryTune, mistyMorning, cold],
+    id: "slow",
+    title: "Ballads & slow jams",
+    tunes: [tryTune, mistyMorning, whereItStartedFrom, cold],
   },
 ];
