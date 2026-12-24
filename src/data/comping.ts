@@ -4,6 +4,7 @@ import { getBusy } from "./tunes/get-busy";
 import { heartburn } from "./tunes/heartburn";
 import { homesick } from "./tunes/homesick";
 import { hotInHerre } from "./tunes/hot-in-herre";
+import { meAndYou } from "./tunes/me-and-you";
 import { more } from "./tunes/more";
 import { probablyUp } from "./tunes/probably-up";
 import { tryTune } from "./tunes/try";
@@ -18,6 +19,7 @@ export const tunes: Tune[] = [
   getBusy,
   tryTune,
   whoeverYouAre,
+  meAndYou,
   alibi,
   homesick,
 ];
