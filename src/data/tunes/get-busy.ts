@@ -65,9 +65,6 @@ export const getBusy: Tune = {
       title: "The hits",
       start: 2769,
       end: 2779,
-      notes: [
-        "Swing the sixteenths to match the triplets.",
-      ],
       abc: piano(
         102,
         `${swing16(0.66)}[V:RH] z2 z[G,G] (3[G,G][G,G][G,G] [_A,_A]2 | [G,G]2 z2 zD, (3F,D,F, |

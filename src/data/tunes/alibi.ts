@@ -29,9 +29,6 @@ export const alibi: Tune = {
       title: "Bass line and chords",
       start: 585,
       end: 622,
-      notes: [
-        "Swing the sixteenths.",
-      ],
       abc: piano(
         86,
         `${swing}${rollSpeed(0.03)}[V:RH] [P:Bass line] "Dm"z8 | "Bb"z8 |
