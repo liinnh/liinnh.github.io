@@ -24,9 +24,7 @@ export const godOnlyKnows: Tune = {
       start: 161,
       end: 212,
       notes: [
-        "There’s no steady beat. He plays each chord once and holds it for about two seconds while he sings, so let the melody decide when to move. The intro chords go by twice as fast.",
-        "Both verses use the same chords. The second time, the third chord drops its top E and adds F♯ at the bottom.",
-        "The microphone barely picks up the lowest notes, so the left hand is mostly read from the keys. The A♯ under A♯dim7 is the least certain.",
+        "There’s no steady beat, so let the melody decide when to move.",
       ],
       abc: piano(
         120,

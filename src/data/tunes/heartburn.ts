@@ -95,11 +95,6 @@ export const heartburn: Tune = {
       title: "Main groove",
       start: 767,
       end: 779,
-      notes: [
-        "One chord per bar, E♭7♯9 to A♭7, around and around. A♭7 always lands a sixteenth early, before the bar line.",
-        "The bass walks up to A♭ through G the first time and through A the second time.",
-        "The last run is a fill. It ends with a quick slide down the black keys into the next E♭.",
-      ],
       abc: score(
         92,
         `${swing}[V:RH] ${groove.rh1} | ${groove.rh2} |
@@ -114,11 +109,6 @@ export const heartburn: Tune = {
       title: "Riffs over the groove",
       start: 786,
       end: 832,
-      notes: [
-        "The horn notes are free: play B♭, A♭, D, C♯ one at a time and let them ring.",
-        "The clav run and the unison riff both go over A♭7, in straight sixteenths. The right hand plays the whole clav run, even where it drops into the bass staff.",
-        "The clav run is one example of the fills he plays. The whole band plays the unison riff. The score skips the groove he plays in between.",
-      ],
       abc: score(
         75,
         `[V:RH] [P:Horn notes] "Bb7#9"z4 A,4- | A,4- [A,^C]4 |
@@ -137,9 +127,7 @@ export const heartburn: Tune = {
       start: 936,
       end: 968,
       notes: [
-        "The verse sits on B♭7, the five chord. Crush D♭ into D on beat 1, and answer with E♭/B♭ at the end of the bar.",
-        "The chorus is the main groove for six bars, then Fm7 and B♭7♯9 lead back around. He slides down the black keys into bars 1 and 3.",
-        "He sings over this, so the rhythm is the closest reading. Keep the early A♭7 and vary the rest.",
+        "The rhythm is approximate. Keep the early A♭7 and vary the rest.",
       ],
       abc: score(
         97,
@@ -165,11 +153,6 @@ export const heartburn: Tune = {
       title: "Full band line",
       start: 990,
       end: 1000,
-      notes: [
-        "One line, down low, split between the hands. The whole band plays it together.",
-        "It’s straight sixteenths in groups of three, and most groups start just after the beat.",
-        "The second time changes only the last two notes: flat 3, 3, then 1.",
-      ],
       abc: score(
         96,
         `[V:RH] z/B,,/_D,/=D,/ | "^First time"${band.rh1} | "^Second time"${band.rh2} |
@@ -184,11 +167,6 @@ export const heartburn: Tune = {
       title: "Bridge",
       start: 1067,
       end: 1114,
-      notes: [
-        "The horn line goes over the two E♭7♯9 bars. All its notes are black keys: the E♭ minor pentatonic scale. The score skips from there to the full bridge.",
-        "From Cm7 to A♭7 the top notes stay put and only the bottom two move.",
-        "In the second F9 bar the right hand stops and the left hand walks up in octaves: G, A♭, A, then B♭.",
-      ],
       abc: score(
         97,
         `${swing}[V:RH] [P:Horn line] "Eb7#9"zB, _D/E/_G- G/E/B,/D/ E2 | EB, _D/E/_G- G/A/B/G/ E2 |
@@ -209,11 +187,6 @@ export const heartburn: Tune = {
       title: "Outro",
       start: 1140,
       end: 1191,
-      notes: [
-        "The outro is the main groove, building, with this three-part vocal line over it. All three parts have the same rhythm.",
-        "He scoops into some notes from just below. That’s left out here to keep the lines clear.",
-        "After the B♭7♯9 hits, slide down the black keys and land on E♭7♯9. He uses both hands, one following the other. He stops to talk before the slide, and the score closes that gap.",
-      ],
       abc: score(
         97,
         `[V:RH] [P:Top] ${line(["e", "_d", "B", "A", "_G", "E"])}

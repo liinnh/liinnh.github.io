@@ -56,11 +56,6 @@ export const whoeverYouAre: Tune = {
       title: "Verse and pre-chorus",
       start: 2021,
       end: 2080,
-      notes: [
-        "The bass walks down the scale from E♭ to G, then goes A♭ to B♭. The chorus uses the same bass line.",
-        "He holds plain chords here and stops to talk, so the score is in steady time and the clip is not.",
-        "Edim7 is a passing chord that leads up to Fm7.",
-      ],
       abc: piano(
         87,
         `[V:RH] [P:Verse] ${verseRh}
@@ -84,9 +79,7 @@ export const whoeverYouAre: Tune = {
       start: 2104,
       end: 2127,
       notes: [
-        "The second chord of each bar comes a sixteenth early, just before beat 3. The sixteenths are straight.",
-        "He varies the small notes between chords every time. The bass notes and the pushed chords stay the same.",
-        "The turnaround slides Cm7 down by half steps to B♭m7, then E♭7 leads to A♭.",
+        "The small notes between chords can change every time. Keep the bass notes and the pushed chords the same.",
       ],
       abc: piano(87, `${chorusStart("")}\n${chorusEnd}\n`, "", "Eb"),
     },
@@ -96,9 +89,7 @@ export const whoeverYouAre: Tune = {
       start: 2403,
       end: 2428,
       notes: [
-        "Each sus chord is a major seventh chord a whole step below the bass: Bmaj7 over D♭, then Emaj7 over G♭.",
-        "The top note of the right hand steps down on the push before beat 3, and back up again.",
-        "The left-hand rhythm is approximate. The last bar is the start of the next section.",
+        "The left-hand rhythm is approximate.",
       ],
       abc: piano(
         87,
@@ -123,9 +114,7 @@ export const whoeverYouAre: Tune = {
       start: 2482,
       end: 2510,
       notes: [
-        "He plays this melody over the solo chords, here with the right hand alone. The left hand is from the time before (40:54), simplified to long notes.",
-        "The small notes are quick slides from the half step below.",
-        "He repeats bar 4 and pauses between phrases. The score closes those gaps, so the rhythm of the last two bars is approximate.",
+        "The rhythm of the last two bars is approximate.",
       ],
       abc: piano(
         87,
@@ -148,9 +137,7 @@ export const whoeverYouAre: Tune = {
       start: 2570,
       end: 2618,
       notes: [
-        "It starts like the pre-chorus. In bar 4 the bass walks up C D E♭ E, one chord per beat, back to Fm7.",
-        "In the last four bars he sings the synth line and his right hand moves up the keyboard. Only the right-hand notes that can be read are written there, so a rest doesn’t mean he stops. For full chords, use the chorus.",
-        "In those bars G5 and F5 are clear and D5 is likely.",
+        "In the last four bars some notes couldn’t be read, so a rest doesn’t mean silence. For full chords, use the chorus.",
       ],
       abc: piano(
         87,

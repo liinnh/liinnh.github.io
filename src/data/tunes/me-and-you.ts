@@ -39,9 +39,6 @@ export const meAndYou: Tune = {
       title: "Chorus, plain chords",
       start: 357,
       end: 370,
-      notes: [
-        "The four chorus chords: 1, 5, 2 minor, 4. He talks over them, so the score is in steady time and the clip is not.",
-      ],
       abc: piano(
         95,
         `[V:RH] "G"{^A,}[B,DG]8 | "D"[A,DF]8 | "Am7"${am}8 | "C"{D}${c}8 |]
@@ -56,11 +53,6 @@ export const meAndYou: Tune = {
       title: "Chorus",
       start: 486,
       end: 499,
-      notes: [
-        "This is his “wall of G’s”: the little finger stays on G through every chord, and the bass moves underneath.",
-        "The chord just before each bar line is a passing chord. It comes a sixteenth after beat 4, and the sixteenths are straight. He claps on beat 2.",
-        "In bar 1 he slides A, A♯, B into the G chord, on beat 1 and again on the “and” of 3. The verse starts the same way.",
-      ],
       abc: piano(
         95,
         `[V:RH] A,/ | "G"{^A,}${g}2 z2 z/=A,/{^A,}${g} G,/"G/B"${g}3/2 | "Dadd4"${chorusBar(d, d, '"Abdim"[_A,B,DG]')} |
@@ -77,11 +69,6 @@ export const meAndYou: Tune = {
       title: "Verse",
       start: 525,
       end: 536,
-      notes: [
-        "From bar 3 there are two chords per bar, and the second one comes a sixteenth before beat 3.",
-        "G/D to D is his “one over five to five.” The bass stays on D while the chord above it changes.",
-        "He plays this a little faster than the chorus.",
-      ],
       abc: piano(
         104,
         `[V:RH] A,/ | "G"{^A,}${g}z z2 z2 ${g}z | "B7"${b7}z z2 z2 [A,B,DFA]2 |
@@ -98,10 +85,6 @@ export const meAndYou: Tune = {
       title: "Pre-chorus",
       start: 538,
       end: 550,
-      notes: [
-        "A walk up in minor chords: Am7 and Bm7 for a bar each, then half a bar each, then C and D.",
-        "Bars 1 and 2 use the chorus rhythm. The chords on beat 2 are soft. Bar 3 uses the verse rhythm.",
-      ],
       abc: piano(
         97,
         `[V:RH] "Am7"${walkBar(am, am)} | "Bm7"${walkBar(bm, '"Abdim"[_A,B,D]')} |

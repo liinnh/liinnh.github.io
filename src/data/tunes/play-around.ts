@@ -37,9 +37,7 @@ export const playAround: Tune = {
       start: 343,
       end: 396,
       notes: [
-        "One inside note climbs D, D♯, E while B and G stay put. Some verses go straight to B7. Others climb once more to F (G7) and touch B7 on beat 4.",
-        "In B7 the thumb covers A and B together. After C, people often play C minor, but he plays F9.",
-        "The lick in bar 8 is triplets until the last beat, and the left hand sets it up with a G octave. He stops to talk between chords in the second verse, and the score closes the gaps.",
+        "In B7 the thumb covers A and B together.",
       ],
       abc: piano(
         104,
@@ -61,11 +59,6 @@ export const playAround: Tune = {
       title: "Middle section",
       start: 403,
       end: 446,
-      notes: [
-        "Straight eighths. The left hand taps the bass alone just before beat 4, then lets go as the right hand lands a short chord.",
-        "The C chords come in on beat 2, not beat 1. The bass note he calls E♭ is the D♯.",
-        "He goes through the chords one by one first. The in-time version starts at 7:10. He plays each part of the song at its own speed, this one faster than the verse.",
-      ],
       abc: piano(
         135,
         `[V:RH] "G7"${g7}2 "G7#9/B"[B,=FG_B]2 | "C7"z2 ${c7}6 | ${fromB7.rh}
@@ -83,9 +76,7 @@ export const playAround: Tune = {
       start: 454,
       end: 493,
       notes: [
-        "E♭maj7 to Gm7 pulls the song toward G minor. Am7 to D7 snaps it back to G major.",
-        "The small F slides up to F♯ inside the D7.",
-        "He plays the melody over E♭maj7 freely, so where it sits in the bar is a best guess.",
+        "The rhythm of the melody over E♭maj7 is a guess.",
       ],
       abc: piano(
         112,
@@ -105,11 +96,6 @@ export const playAround: Tune = {
       title: "High riff and back to G",
       start: 557,
       end: 593,
-      notes: [
-        "The first line falls to B♭, from G minor. The answer falls to B, back in G major.",
-        "The D7 riff is straight eighths. The fifth note is A only the first time. After that he plays D.",
-        "The horns swell on the Daug. The score closes the gaps where he stops. He plays the riff through to G without stopping at 9:48.",
-      ],
       abc: piano(
         106,
         `[V:RH] [P:Freely] "Am7"z d'c'_b- b4 | "Am7"z d'c'c' [Bb][Bb]/[Bb]/ [Bb]2 | z4 z2 "Am7"[Aa][Aa] |

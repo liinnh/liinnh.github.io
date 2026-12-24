@@ -41,11 +41,6 @@ export const ohNo: Tune = {
       title: "Chorus",
       start: 1661,
       end: 1681,
-      notes: [
-        "Four chords over two bars, three times. The chords on 1 are short. The ones on the “and” of 2 come early and hold.",
-        "This is about the speed of the record, which goes at about 73.",
-        "On the C/E pickup, his left hand lands just before his right.",
-      ],
       abc: piano(
         72,
         `[V:RH] "G"[G,B,DG]2 z"B7"${b7}- ${b7}4 | "C"${c}2 z"G"${g}- ${g}3"C/E"${c} |
@@ -64,11 +59,6 @@ export const ohNo: Tune = {
       title: "Verse and turnaround",
       start: 1682,
       end: 1724,
-      notes: [
-        "The same rhythm as the chorus, with B minor instead of B7. He stops to talk after the first Em7 and again before the turnaround. Those gaps are closed here.",
-        "The verse is at about the speed of the record. He plays the turnaround about twice as fast, quicker than it goes on the record.",
-        "He calls the passing chords E♭ diminished and A♭ half diminished. They’re written as D♯ and G♯ because the bass climbs D, D♯, E, then G♯, A.",
-      ],
       abc: piano(
         70,
         `[V:RH] [P:Verse] "G"${g}2 z"Bm7"${bm}- ${bm}4 | "C"${c}2 z"G"${g}- ${g}3"C/E"[G,CG] |
@@ -89,11 +79,6 @@ export const ohNo: Tune = {
       title: "All together, fast",
       start: 1772,
       end: 1786,
-      notes: [
-        "Half a chorus, half a verse, and the turnaround in one go while he hums the tune. The turnaround is the same as above, except the G♯ in the bass is an octave.",
-        "He goes about twice as fast as the record, and rushes. The score keeps one steady tempo.",
-        "This time B minor has the F♯ and A on top, and the B7 before Em7 has D♯ in the bass.",
-      ],
       abc: piano(
         160,
         `[V:RH] "C/E"${c} | [P:Chorus] "G"${g}2 z"B7"${b7}- ${b7}4 | "C"${c}2 z"G"[G,B,DG]- [G,B,DG]4 |
@@ -114,10 +99,6 @@ export const ohNo: Tune = {
       title: "Piano fill",
       start: 1790,
       end: 1832,
-      notes: [
-        "Two chords per bar, with the bass walking down to G. He speeds up a little from the C chord on.",
-        "Then he names the chords and, at the end of the clip, plays them plain, faster than the fill, with a pause after Em7. That pause is closed here.",
-      ],
       abc: piano(
         152,
         `[V:RH] [P:With the melody] "G"[G-A]{_B}[G=B]cd "B7"[A^d-][Bd-](3[_Bd]AG | ${fill.em} |
@@ -139,8 +120,7 @@ export const ohNo: Tune = {
       start: 1843,
       end: 1865,
       notes: [
-        "What he tends to do live: the same fill with more slides, then a right-hand run down to low G. After talking, he plays it again a bit faster.",
-        "The run is fast and even, about three notes to a beat. Don’t count the groups too strictly.",
+        "The run is fast and even. Don’t count the groups too strictly.",
       ],
       abc: piano(
         158,

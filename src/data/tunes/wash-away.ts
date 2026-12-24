@@ -40,9 +40,7 @@ export const washAway: Tune = {
       start: 153,
       end: 179,
       notes: [
-        "The whole verse is these two bars. Cm7 comes in early, on the “and” of 4. When he sings, B♭m7 in the second bar is on 3 and 4.",
-        "The left hand is the Motown bass line, in straight eighths. He drifts between about 115 and 130, so all the scores here are at 120.",
-        "The guitar plays only high A♭s. He shows them alone, so their place in the bar is a best guess.",
+        "Where the guitar notes fall in the bar is a guess.",
       ],
       abc: piano(
         120,
@@ -62,11 +60,6 @@ export const washAway: Tune = {
       title: "Chorus",
       start: 275,
       end: 287,
-      notes: [
-        "It starts like the verse. F7, the six dominant, is the first new chord, and E♭–E in the bass leads up to it.",
-        "The walk-up is the hook of the song, and the whole band plays it. The E♭7♯9 hits on the “and” of 2.",
-        "In this take he doesn’t play the first right-hand chord. It’s from 3:03, where he plays the same chords slower.",
-      ],
       abc: piano(
         120,
         `[V:RH] "Abmaj7"${abmaj7}4 "Bbm7"${bbm7}4 | "Cm7"${cm7}3${cm7}- ${cm7}${cm7} z2 |
@@ -86,9 +79,7 @@ export const washAway: Tune = {
       start: 223,
       end: 256,
       notes: [
-        "This is what the piano plays while the band plays the walk-up. A♭ stays on top the whole way.",
-        "The voicings are from his slow version; the middle of D♭add9 is hard to see. He plays the five chords in time at 4:02. The last chord’s place is from the chorus.",
-        "In E♭7♯9, F♯ (the sharp 9) rubs against G (the 3rd). The horns play that voicing too.",
+        "The middle of D♭add9 is a guess.",
       ],
       abc: piano(
         120,
@@ -104,11 +95,6 @@ export const washAway: Tune = {
       title: "Tag",
       start: 303,
       end: 316,
-      notes: [
-        "The walk-up three times: as in the chorus, a whole step higher, then back down.",
-        "He stretches the time while he sings, so the score is steadier than the clip.",
-        "He sometimes drops in the fifth just before the big chord: C before F7♯9 here, B♭ before E♭7♯9 at 3:30.",
-      ],
       abc: piano(
         120,
         `[V:RH] ${walkUp.rh} | [Ee]2 z"Eb7#9"${eb7s9}- ${eb7s9Again}2 z2 |

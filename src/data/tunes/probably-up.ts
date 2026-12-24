@@ -32,10 +32,6 @@ export const probablyUp: Tune = {
       start: 137,
       end: 204,
       notes: [
-        "The intro is slow and free, around 55 bpm, one chord per bar. The melody has a triplet feel, but the F7–E7–E♭7 slide is even. He stretches the time, so treat the written rhythm as a guide. The left hand rolls each chord from the bottom up and holds it.",
-        "The octave tremolos on G7♭9 end the slow part. It’s 95 bpm from the Em7♭5 on.",
-        "The verse sits lower than the chorus and leaves more space: one four-bar pattern, twice. D♭m7 is a passing chord that slides Dm7 down to Cm7.",
-        "In the pre-chorus the right hand hits 1, 2, and the “and” of 3, and the left hand fills in between. It’s the chorus chords in the lower voicings.",
         "The left-hand rhythm in the verse and pre-chorus is approximate.",
       ],
       abc: piano(
@@ -74,8 +70,8 @@ export const probablyUp: Tune = {
       start: 203,
       end: 219,
       notes: [
-        "The right hand repeats the full chord on every eighth, softer on the off-beats. At the end of the Fsus and B♭maj9 bars, only the bottom notes repeat.",
-        "The left hand walks up from B into C. The B before beat 1 sits somewhere between “4 e” and “4 and”.",
+        "Play the off-beat chords softer.",
+        "The B before beat 1 sits somewhere between “4 e” and “4 and”.",
       ],
       abc: piano(
         95,
@@ -93,10 +89,6 @@ export const probablyUp: Tune = {
       title: "Bridge",
       start: 324,
       end: 341,
-      notes: [
-        "The left hand slides up a half step into each new bass note.",
-        "The walk-up at the end slows down in the video. It’s written in steady time here.",
-      ],
       abc: piano(
         95,
         `[V:RH] ${bridgeLoop.rh}
@@ -113,11 +105,6 @@ export const probablyUp: Tune = {
       title: "Last chorus and outro",
       start: 389,
       end: 422,
-      notes: [
-        "The third chord has the same right hand as the chorus, but D in the bass instead of B♭.",
-        "Em7♭5 and Fsus last two bars each, then it goes around again.",
-        "He stops to talk on Dm7 and G7♭9. The score closes those gaps.",
-      ],
       abc: piano(
         95,
         `[V:RH] "Cm7"${eighths("[EGBd]", 8)} | "Fsus"${eighths("[EGBd]", 4)} ${eighths("[EGBc]", 4)} |

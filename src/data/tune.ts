@@ -6,7 +6,8 @@ export interface TunePart {
   /** Clip start and end, in seconds. */
   start: number;
   end: number;
-  notes: string[];
+  /** Only what the score can't show: feel, technique, and what's a guess. */
+  notes?: string[];
   abc: string;
 }
 

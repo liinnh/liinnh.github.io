@@ -30,11 +30,6 @@ export const cold: Tune = {
       title: "Verse",
       start: 1939,
       end: 1955,
-      notes: [
-        "The left hand holds each full chord. The right hand plays three even notes, starting with the chord, and keeps each one down.",
-        "Only the bottom note moves between the first two chords, F to F♯. The song is in C, but the verse never gets to a C chord. He shows it slowly from 31:51.",
-        "In this clip he breaks the left hand of D9: D and F♯, then A, then C, along with the right hand. When he shows it slowly he plays it as a block.",
-      ],
       abc: inTwelve(
         piano(
           58,
@@ -53,11 +48,6 @@ export const cold: Tune = {
       title: "Chorus",
       start: 2071,
       end: 2090,
-      notes: [
-        "The low notes fall by half steps, B♭, A, A♭, and land on G at the next bar. He compares it to “Dear Prudence”.",
-        "When he plays it straight through, Fmaj9/A comes in an eighth early, just before beat 3. When he plays it slowly it sits closer to the beat. He shows the left hand alone at 33:13.",
-        "At the end he slows down and holds Fm6 before the last F.",
-      ],
       abc: inTwelve(
         piano(
           66,

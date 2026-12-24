@@ -37,9 +37,7 @@ export const whereItStartedFrom: Tune = {
       start: 1106,
       end: 1181,
       notes: [
-        "The home chord is the sound of the song. Play A and D together, then slip from A up to B while D and the left hand stay down. The B comes about a tenth of a second later.",
-        "The walk is 1, 2, 3, ♭3, 5, and back to 1. The second time it stops on 4 instead of ♭3. At the end the left hand moves down an octave, and the right thumb takes the F♯.",
-        "He stops to explain almost every chord in the second half, so the score is in steady time and the clip is not.",
+        "Play A and D together, then slip from A up to B about a tenth of a second later. Everything else stays down.",
       ],
       abc: piano(
         100,
@@ -64,9 +62,7 @@ export const whereItStartedFrom: Tune = {
       start: 1182,
       end: 1245,
       notes: [
-        "The bass goes ♭2, 2, 3, 4. G stays on top or inside every chord after the first, which is where the suspensions come from.",
-        "He plays the horn lines one at a time, then together, then over the bass.",
-        "He plays most of this out of time, so the score puts it in one steady rhythm: a short first chord or note, then longer ones.",
+        "The rhythm is approximate.",
       ],
       abc: piano(
         100,
@@ -90,11 +86,6 @@ export const whereItStartedFrom: Tune = {
       title: "Ending",
       start: 1294,
       end: 1305,
-      notes: [
-        "Each chord is a fourth below the last: E♭, B♭, F. The next one would be C, but he skips it and lands on G, which is why it jolts.",
-        "The home chord comes back every beat and a half. Here the left hand is an octave lower, so the right thumb plays the F♯. The last hit is just G, low and high, cut short.",
-        "At 20:56 he shows E♭maj9 in the same shape as the home chord: E♭ and D in the left hand, F G B♭ in the right.",
-      ],
       abc: piano(
         103,
         `[V:RH] "Ebmaj9"!arpeggio![_B,D=FG]4 "Bbmaj9"[A,CDF]4 | "Fmaj9"[G,A,CE]6 "Gmaj7"${homeLow}2- |

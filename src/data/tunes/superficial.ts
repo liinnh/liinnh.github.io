@@ -41,9 +41,7 @@ export const superficial: Tune = {
       start: 1088,
       end: 1142,
       notes: [
-        "The right hand hardly moves. Most changes shift one or two fingers while the bass walks down.",
-        "He talks over the first D♯m11 and G♯7, and holds the last F♯9. Their lengths are uncertain.",
-        "He speeds up and slows down through the lesson. All five scores use one middle tempo, and close the gaps where he talks.",
+        "The length of the first D♯m11 and G♯7 is a guess.",
       ],
       abc: piano(
         108,
@@ -66,10 +64,6 @@ ${aThenE}
       title: "First chorus",
       start: 1168,
       end: 1204,
-      notes: [
-        "Dmaj9 is where the song first leaves its home chords, he says. He compares it to a chord he likes in Alibi.",
-        "He talks over the last two chords, so their length comes from the record: one bar each.",
-      ],
       abc: piano(
         108,
         `[V:RH] [P:First chorus]"C#m7"${cSharpMinor}8 | "Emaj7/B"${eMajor}8 | "Amaj9"${aMajor}8 | "F#m9"${fSharpMinor}4 "G#7"${gSharp}4 |
@@ -85,11 +79,6 @@ ${aThenE}
       title: "Second chorus",
       start: 1231,
       end: 1260,
-      notes: [
-        "The bass now walks down C♯, B, A♯, A, G♯. The new step is A♯.",
-        "A♯m7♭5 has the same right hand as F♯9. Only the bass is different.",
-        "The last two chords lead back to C♯m7, or to C♯ major for the second verse.",
-      ],
       abc: piano(
         108,
         `[V:RH] [P:Second chorus]"C#m7"${cSharpMinor}8 | "Emaj7/B"${eMajor}8 | "A#m7b5"${fSharpNine}8 | "Amaj9"${aMajor}4 "G#7"${gSharp}4 |
@@ -105,10 +94,6 @@ ${aThenE}
       title: "Second verse",
       start: 1303,
       end: 1363,
-      notes: [
-        "He calls this C♯ major. The score writes it as D♭, the same keys with fewer sharps, and goes back to sharps for the last two bars.",
-        "F♯m7 is Fm7 moved up a half step. B7 then leads back to C♯m7.",
-      ],
       abc: piano(108, secondVerse.replace("[V:RH] ", "[V:RH] [P:Second verse]"), "", "Db"),
     },
     {
@@ -117,9 +102,7 @@ ${aThenE}
       start: 1367,
       end: 1393,
       notes: [
-        "This goes on top of the second verse. The left hand takes the chords up around middle C.",
-        "He rolls the chords quickly from the bottom up, and the melody note lands last. Only F♯m7 is struck together.",
-        "He stops to find the notes in bar 2 and starts bar 4 again. The score closes those gaps, so the rhythm of bar 2 is a guess.",
+        "The rhythm of bar 2 is a guess.",
       ],
       abc: piano(
         108,

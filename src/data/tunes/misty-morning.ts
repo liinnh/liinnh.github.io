@@ -26,11 +26,6 @@ export const mistyMorning: Tune = {
       title: "Verse",
       start: 792,
       end: 831,
-      notes: [
-        "Every chord in the first half except B♭m7 has an A in it. That’s the “flowery” sound he talks about.",
-        "He runs through the first line quickly, about one chord per beat. The score uses two beats, as he does in the second half, and one each for the walk down from Bm7 to B♭m7. He stops to talk on the second Bm7, A9 and Cm6, and the score closes those gaps.",
-        "He names the second half as 2, 3, 6, 5, then the 4. Bm7 has A on top there, not G.",
-      ],
       abc: piano(
         78,
         `[V:RH] [P:First half]"Gadd9"${g}4 "Bm7"${g}4 | "F69"[A,CD=FG]4 "C6"[A,CEG]4 | "Gadd9"${g}4 "Bm7"${g}2 "Bbm7"[_A,_B,_D=F]2 | "A9"[A,B,^CEG]4 "Cm6"[G,A,=C_EG]4 |
@@ -47,11 +42,6 @@ export const mistyMorning: Tune = {
       title: "Piano lick",
       start: 838,
       end: 857,
-      notes: [
-        "This is the lick after the first line of the verse. It’s all G pentatonic: two notes at a time, with the lower one often sliding up a step.",
-        "The small note lands together with the top note, then slips up. D goes to E, A to B, G to A, D to E.",
-        "He only shows it slowly and on its own, twice, one move per beat. Before the second try he also runs quickly down the same scale, which isn’t written out.",
-      ],
       abc: piano(
         78,
         `[V:RH] {d'}[e'g']2 .{a}[bd']2 {g}[ad']2 .[gd']2 | .{d}[eg]2 [dg]2 .[ea]2 z2 |]
@@ -66,11 +56,6 @@ export const mistyMorning: Tune = {
       title: "Into the chorus",
       start: 885,
       end: 896,
-      notes: [
-        "The bass goes from C up to C♯ above middle C, and both hands move up with it. Roll the C♯m7♭5 from the bottom and let it hang.",
-        "He calls it an extension of a two dominant: it’s A9 without the A.",
-        "The chorus starts on G and Bm7, the first two chords of the verse again.",
-      ],
       abc: piano(
         78,
         `${rollSpeed(0.01)}[V:RH] "Dm7"[A,CD=F]2 "Cmaj9"${cmaj9}4 | "C#m7b5"${csharp.rh}8 | "Gadd9"${g}4 "Bm7"${g}4 |]
@@ -85,11 +70,6 @@ export const mistyMorning: Tune = {
       title: "Bridge",
       start: 902,
       end: 971,
-      notes: [
-        "One chord per bar until the ending. He stops to talk after most of them, and the score closes those gaps.",
-        "The ending is the chord from before the chorus with Cm6 squeezed in before G. The top notes, B A G, are the tune.",
-        "He plays the ending three times: with full chords, then with the tune in octaves, then with the inside line, E E♭ D, in octaves. The last two times the left hand moves C♯ C B.",
-      ],
       abc: piano(
         78,
         `${rollSpeed(0.01)}[V:RH] "Am7"${am7}8 | "D7"[A,CDF]8 | "Gmaj9"[A,-B,-D-G-]2 [A,B,DFG]6 | "Em7"[B,DEG]8 |

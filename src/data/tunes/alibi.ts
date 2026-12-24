@@ -30,9 +30,7 @@ export const alibi: Tune = {
       start: 585,
       end: 622,
       notes: [
-        "He says this bass line is pretty much the whole song: one bar each of D, B♭, G, and A. The sixteenths are swung, so the notes around beat 3 land just before the beat and just after it.",
-        "The last note of each bar leads into the next root.",
-        "The chords go on top of the bass line, one per bar. He shows them slowly, rolled and held, and talks in between. The score closes those gaps.",
+        "Swing the sixteenths.",
       ],
       abc: piano(
         86,
@@ -58,12 +56,6 @@ export const alibi: Tune = {
       title: "Pre-chorus",
       start: 661,
       end: 681,
-      notes: [
-        "A♭7 lands on beat 2, with G7 just before it. At 10:31 he claps beats 3 and 4 after it.",
-        "The bass and inner notes slide up by half steps. The top note is F or G, then G♭, then A. The small note is a quick slide from B♭ to B.",
-        "E♭maj7 takes the place of A7 as the chord that leads back to D minor.",
-        "He half sings and rushes this take, so the score is in steady time and the clip is not. For a steadier one, watch 10:29. The final Dm7 is from 11:20.",
-      ],
       abc: piano(
         86,
         `${swing}[V:RH] ${walkUp("{B,}[F,=B,DF]")} | ${walkUp("{B,}[F,=B,DG]")} |
@@ -81,8 +73,7 @@ export const alibi: Tune = {
       start: 654,
       end: 662,
       notes: [
-        "This is how he first shows the E♭ chord: one long sweep from low E♭ to high G, with the pedal down. He calls it E♭maj7. The F makes it a ninth.",
-        "The left hand crosses over the right to help on the way up. The camera turns away, so the upper notes are from the sound.",
+        "The left hand crosses over the right on the way up.",
       ],
       abc: piano(
         115,

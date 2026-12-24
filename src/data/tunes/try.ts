@@ -42,9 +42,7 @@ export const tryTune: Tune = {
       start: 331,
       end: 341,
       notes: [
-        "Every chord is the same shape: root in the left hand, then 9, 3, 5, 7 in the right. Roll each one from the bottom up.",
-        "The run is A♭ major pentatonic (A♭ B♭ C E♭ F), falling almost three octaves. It’s too fast to count, so aim for landing on beat 1.",
-        "In the video he stops to talk after the D♭ chord and again after the run. The score closes the gaps. The last chord is the A♭maj9 he shows at 4:41.",
+        "The run is too fast to count, so aim for landing on beat 1.",
       ],
       abc: piano(
         68,
@@ -62,11 +60,6 @@ export const tryTune: Tune = {
       title: "Guitar lines",
       start: 403,
       end: 430,
-      notes: [
-        "Three guitar parts from the record, squeezed into one hand. Bar 1 is all three together, then each one alone: top, middle, bottom.",
-        "The small notes are slides into the note, like a guitar would do.",
-        "He talks between the lines. The score closes the gaps.",
-      ],
       abc: piano(
         74,
         `[V:RH] [P:All three] "Bbm"{A}[FBd]2 "Ab"[EAc]2 "Bbm"{E}[DFB]2 "Ab"[CEA]2 | [P:Top] d2 {B}c2 {A}B2 A2 |
@@ -84,9 +77,8 @@ export const tryTune: Tune = {
       start: 759,
       end: 819,
       notes: [
-        "Play the full chord on every eighth, straight but a little behind the beat. The small E♭ is a hammer-on: it slips up to F inside each chord while the top A♭ stays put.",
-        "In bar 4 of the verse both hands play the guitar lines, an octave apart.",
-        "The fill in bar 5 of the verse is soft and he sings over it. The falling line at the end is clear, but the chords before it are a best guess.",
+        "Play it straight but a little behind the beat.",
+        "The chords before the falling line at the end of the verse are a guess.",
       ],
       abc: piano(
         68,
@@ -119,8 +111,7 @@ export const tryTune: Tune = {
       start: 671,
       end: 701,
       notes: [
-        "A hammer-on is a guitar move. On piano, play the chord with the note below, then slip up to the real note almost at once. The rest of the chord stays down.",
-        "The second example is the chorus groove. Nearly every eighth is a full chord, and each D♭maj7 and B♭m7 gets its own hammer-on. He stops halfway through the last bar.",
+        "Play the chord with the small note, then slip up to the real note almost at once. The rest of the chord stays down.",
       ],
       abc: piano(
         68,
@@ -141,8 +132,7 @@ export const tryTune: Tune = {
       start: 747,
       end: 752,
       notes: [
-        "Keep the low A♭ held with the little finger, and hold the outside notes of the right hand. Only two notes move: E♭ to F in the left hand (index finger, then thumb) and C to D♭ in the right hand.",
-        "He uses it to fill space on the I chord in the verse. He plays it faster here than in the song.",
+        "In the left hand, play E♭ with the index finger and F with the thumb.",
       ],
       abc: piano(
         89,
@@ -158,11 +148,6 @@ export const tryTune: Tune = {
       title: "Breakdown",
       start: 877,
       end: 910,
-      notes: [
-        "The pickup walks the bass up C, D♭, E♭. Then beat 1 is empty and the chorus comes in on 2. The same thing happens at bar 5.",
-        "Same chorus chords, but sparse and held. The left thumb keeps A♭ going in the middle.",
-        "He stops to talk after bar 4. The score closes that gap.",
-      ],
       abc: piano(
         66,
         `[V:RH] "Ab/C"[A,CE]"Bbm/Db"[B,DF]"Ab/Eb"[CEA] | z2 "Dbmaj7"${hammer(dbmaj7)}2 "Abadd9/C"${abOverC}4 | "Bbm7"${bbm7}2 ${bbm7}2 "Abadd9/C"${abOverC}2 ${abOverC}2 |
@@ -183,11 +168,6 @@ export const tryTune: Tune = {
       title: "Final chorus and reprise",
       start: 1399,
       end: 1485,
-      notes: [
-        "Straight eighths, full chords. The first bar of each phrase leaves beat 1 empty, then lands on 2.",
-        "Watch the bass. It climbs F, G♭, A, B♭ in bars 9 and 10, then steps down E, E♭, D, D♭ in bars 13 and 14, while the right hand barely moves. He calls the E♭m7 “E♭7”, but he plays G♭.",
-        "He stops to talk before the reprise and plays it loosely, one chord at a time. It’s shortened here and written in steady time.",
-      ],
       abc: piano(
         68,
         `[V:RH] [P:Final chorus] ${walkDown} | ${pushBar} |

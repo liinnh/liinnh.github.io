@@ -45,9 +45,13 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
               >
             </div>
 
-            <ul class="notes">
-              {part.notes.map((n) => <li>{n}</li>)}
-            </ul>
+            {
+              part.notes && (
+                <ul class="notes">
+                  {part.notes.map((n) => <li>{n}</li>)}
+                </ul>
+              )
+            }
           </div>
 
           <div class="score">

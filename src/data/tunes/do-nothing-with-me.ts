@@ -46,9 +46,7 @@ export const doNothingWithMe: Tune = {
       start: 1646,
       end: 1688,
       notes: [
-        "The same four chords go around the whole time. He holds them first, humming the tune, then starts the groove a little faster.",
-        "In the verse the little finger plays the low note, and the thumb taps short notes an octave up. A quick G or E♯ leads into some of the chords. The sixteenths have a light swing.",
-        "The keys are out of view for most of bars 4 to 6 of the verse, so parts of the left hand there follow the other bars. He stops partway through bar 8, and the score holds the chord.",
+        "Parts of the left hand in bars 4 to 6 of the verse are a guess.",
       ],
       abc: piano(
         88,
@@ -74,11 +72,6 @@ export const doNothingWithMe: Tune = {
       title: "End of the verse and pre-chorus",
       start: 1717,
       end: 1750,
-      notes: [
-        "The first bar is the last bar of the verse. The bass walks up in half steps, F♯ G G♯ A, and the A comes an eighth early.",
-        "He calls the first pre-chorus chord F half-diminished. It’s written as E♯ to fit the key.",
-        "In the clip he plays the first chord, walks the bass alone, then goes back for the other chords and stops to talk. The score is in steady time, so the length of each chord is a best guess.",
-      ],
       abc: piano(
         94,
         `[V:RH] "Em6/F#"${eMinor6}6 "Em6/G"${again(eMinor6)}2 | "G#m7"${gSharpM7}6- ${gSharpM7}"B7/A"[B,DFB]- | [B,DFB]4 !arpeggio![Bdfb]4 |

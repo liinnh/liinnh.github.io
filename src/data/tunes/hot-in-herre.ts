@@ -38,11 +38,6 @@ export const hotInHerre: Tune = {
       title: "Verse",
       start: 1488,
       end: 1501,
-      notes: [
-        "Straight sixteenths with a hard backbeat. He smacks the chords on 2 and 4.",
-        "Each new bass note comes a sixteenth early, just before beats 3 and 1. The small 8 under the bass clef means the left hand sounds an octave lower.",
-        "He says F♯6 for G♭6. He stops partway into the repeat, so the last bar and a half is copied from the first time.",
-      ],
       abc: piano(
         104,
         `[V:RH] "Ebm7".${ebm7}2 !>!${ebm7}3/2"Gb6"${ebm7}/ z/.${ebm7}3/2 !>!${ebm7}3/2"Db/F"${dbOverF}/- | ${verseTurn.rh} |
@@ -61,9 +56,7 @@ export const hotInHerre: Tune = {
       start: 1501,
       end: 1528,
       notes: [
-        "The bass moves to each new chord a sixteenth early, then plays it again with the right hand. The quieter bass notes are hard to hear, so treat them as a guide.",
-        "The second time around, the right hand moves down so its thumb stays on G♭ for both chords. He says C♯7 for D♭7.",
-        "The tag keeps the same beat. He shows it twice, and the bass walk-up on beat 2 comes from the second time.",
+        "The quieter bass notes are a guess.",
       ],
       abc: piano(
         112,

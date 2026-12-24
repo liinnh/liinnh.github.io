@@ -63,9 +63,7 @@ export const more: Tune = {
       start: 1712,
       end: 1722,
       notes: [
-        "At 27:22 he plays the hits with the horn line on top: E♭ F G, then E♭ B♭ G. The chords under it are E♭add9/G, then A♭maj9.",
-        "He plays the run-down a little slower than written. Triplets are a best reading of its timing.",
-        "The clip stops before the buildup, which is at 31:18. Its last hit is the first chord of the verse, coming in early on the “and” of 4.",
+        "The triplets in the run-down are approximate.",
       ],
       abc: piano(
         128,
@@ -89,11 +87,6 @@ export const more: Tune = {
       title: "Verse and chorus",
       start: 2048,
       end: 2127,
-      notes: [
-        "Verse and chorus share the same 16 bars. In the chorus the right hand hits 1, 2, and 3, then the next chord early, on the “and” of 4.",
-        "The left hand walks into most changes: A♭ A B♭ into B♭m7, C D♭ D into Dm7♭5, and C B B♭ A into Am7♭5.",
-        "He stops a few times to talk and to play the horn line. Those gaps are closed here.",
-      ],
       abc: piano(
         128,
         `[V:RH] [P:Verse] "Eb"${eb}4- ${eb}3 "Bbm7"${bbm7}- | ${toEb9[0]} |
@@ -139,9 +132,7 @@ export const more: Tune = {
       start: 2126,
       end: 2214,
       notes: [
-        "In bar 8 the bass walks up A♭ A B♭ B. The chord on top is what he calls G7 without the G, and it leads into the Cm7.",
-        "Cm7, Bm7, B♭m7, E♭9 is the cadence he calls classic and gospel. It’s also in the run-down.",
-        "He stops to talk about each chord in the extension, so the length of the last three is a guess: two bars each.",
+        "The length of the last three chords is a guess.",
       ],
       abc: piano(
         128,
@@ -172,9 +163,7 @@ export const more: Tune = {
       start: 2241,
       end: 2276,
       notes: [
-        "He plays the synth line from memory and says he doesn’t know the real one, so treat it as a sketch.",
-        "He runs through the first eight bars quickly while talking. Here they’re in the chorus rhythm.",
-        "Listen for the A♭ after each cadence. The first time it’s on the beat, and the last time it’s early, on the “and” of 4.",
+        "The synth line is a sketch, not the exact line from the record.",
       ],
       abc: piano(
         128,
@@ -207,8 +196,7 @@ export const more: Tune = {
       start: 2326,
       end: 2374,
       notes: [
-        "The big B is where the choir comes in. Hold it as long as you like.",
-        "The slow cadence starts higher up, then drops to the usual E♭9. He talks through it, so its rhythm is approximate.",
+        "The rhythm of the slow cadence is approximate.",
       ],
       abc: piano(
         128,
@@ -229,8 +217,7 @@ export const more: Tune = {
       start: 1890,
       end: 1978,
       notes: [
-        "He says there are three pianos on the album: one repeats this E♭ octave, one plays the chords, and one plays the fills. The first four bars are his way of playing two of them at once.",
-        "The fills are three separate ideas, high up over the same chords. He stops between them, so where they go in the bar is up to you.",
+        "Where the fills go in the bar is up to you.",
       ],
       abc: piano(
         128,
@@ -253,8 +240,7 @@ export const more: Tune = {
       start: 2096,
       end: 2103,
       notes: [
-        "The horns answer in the last two bars of the phrase. He leaves out the chord rhythm there to play it.",
-        "He talks and sings over this, so where the horn notes fall in the bar is approximate.",
+        "Where the horn notes fall in the bar is approximate.",
       ],
       abc: piano(
         128,
@@ -272,10 +258,6 @@ export const more: Tune = {
       title: "Right-hand climb",
       start: 2317,
       end: 2323,
-      notes: [
-        "A way to build excitement over the B♭ before the chorus. The hands take turns, left then right, and the E♭ comes in just before the 1.",
-        "At 38:27 he shows the same notes with one hand.",
-      ],
       abc: piano(
         128,
         `[V:RH] "Bb"z2 (3[B,B]z[Cc] (3z[Ee]z (3[Ff]z[Gg] | (3z[Bb]z (3[cc']z[ee'] (3z[ff']z (3[gg']z"Eb"[G,B,E]- | [G,B,E]8 |]
