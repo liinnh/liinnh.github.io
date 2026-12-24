@@ -60,7 +60,7 @@ export function addPlaying(tune: any, abc: string, spots: Spot[]) {
     const sequence = setUpAudio.call(tune, options);
     const late = Number(abc.match(/^%swing16 ([\d.]+)/m)?.[1] ?? 0);
     const rollGap = Number(abc.match(/^%rollspeed ([\d.]+)/m)?.[1] ?? 0.02);
-    const graceLength = (GRACE_SECONDS * sequence.tempo) / 240;
+    const graceLength = (GRACE_SECONDS * sequence.tempo * tune.getBeatLength()) / 60;
 
     const isNote = (event: any) => event.cmd === "note";
     const tracks: Note[][] = sequence.tracks.map((t: any[]) => t.filter(isNote));
