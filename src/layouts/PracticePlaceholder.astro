@@ -9,7 +9,7 @@ interface Props {
 const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
 ---
 
-<Layout title={`${section.title} · Practice`} description={section.blurb} noindex>
+<Layout title={`${section.title} · Practice`} description="Music practice materials" noindex>
   <div class="pt-10">
     <a href="/practice" class="back-link">← Practice</a>
 
@@ -17,7 +17,6 @@ const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
       <div>
         <span class="num">{section.num}</span>
         <h1 class="title">{section.title}</h1>
-        <p class="blurb">{section.blurb}</p>
       </div>
       <img
         class="cover"
@@ -52,11 +51,7 @@ const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
-      margin: 0.4rem 0 0.75rem;
-    }
-    .blurb {
-      font-size: 1.1rem;
-      margin: 0;
+      margin: 0.4rem 0 0;
     }
     .cover {
       width: clamp(6rem, 22vw, 10rem);
@@ -64,6 +59,19 @@ const section = practiceSections.find((s) => s.slug === Astro.props.slug)!;
       object-fit: cover;
       border-radius: 1.1rem;
       flex-shrink: 0;
+    }
+    /* "transcriptions" is a long word: shrink everything so the cover stays in the card */
+    @media (max-width: 480px) {
+      .head {
+        gap: 1rem;
+        padding: 1.25rem;
+      }
+      .title {
+        font-size: 7.2vw;
+      }
+      .cover {
+        width: 20vw;
+      }
     }
     .empty {
       margin-top: 1.5rem;
