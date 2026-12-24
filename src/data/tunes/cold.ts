@@ -30,12 +30,6 @@ export const cold: Tune = {
       title: "Verse",
       start: 1939,
       end: 1955,
-      voicings: [
-        { chord: "Fmaj7", left: "F A C E", right: "A C E, one at a time" },
-        { chord: "F♯m7♭5", left: "F♯ A C E", right: "A C E (doesn’t move)" },
-        { chord: "Em7", left: "E G B D", right: "G B D, one at a time" },
-        { chord: "D9", left: "D F♯ A C", right: "F♯ A E, one at a time" },
-      ],
       notes: [
         "The left hand holds each full chord. The right hand plays three even notes, starting with the chord, and keeps each one down.",
         "Only the bottom note moves between the first two chords, F to F♯. The song is in C, but the verse never gets to a C chord. He shows it slowly from 31:51.",
@@ -59,15 +53,6 @@ export const cold: Tune = {
       title: "Chorus",
       start: 2071,
       end: 2090,
-      voicings: [
-        { chord: "C/G, C7/B♭", left: "G and C together, E, then B♭", right: "G C E, one at a time" },
-        { chord: "Fmaj9/A, Fm6/A♭", left: "A C F, then A♭ D", right: "G C E again" },
-        { chord: "F/A", left: "A C F", right: "A C F, with A♭ slipping up to A" },
-        { chord: "F♯dim", left: "F♯ A C", right: "A C F♯" },
-        { chord: "F", left: "F A C", right: "A C F" },
-        { chord: "Fm6", left: "keep F A C down", right: "A♭ C D" },
-        { chord: "F", left: "low F octave, with a quick C before it", right: "C A C, with A♭ slipping up to A" },
-      ],
       notes: [
         "The low notes fall by half steps, B♭, A, A♭, and land on G at the next bar. He compares it to “Dear Prudence”.",
         "When he plays it straight through, Fmaj9/A comes in an eighth early, just before beat 3. When he plays it slowly it sits closer to the beat. He shows the left hand alone at 33:13.",

@@ -39,11 +39,6 @@ export const washAway: Tune = {
       title: "Verse",
       start: 153,
       end: 179,
-      voicings: [
-        { chord: "A♭maj7", left: "A♭, high then low", right: "E♭ G A♭ C" },
-        { chord: "B♭m7", left: "low B♭", right: "F A♭ D♭" },
-        { chord: "Cm7", left: "low C", right: "G B♭ E♭" },
-      ],
       notes: [
         "The whole verse is these two bars. Cm7 comes in early, on the “and” of 4. When he sings, B♭m7 in the second bar is on 3 and 4.",
         "The left hand is the Motown bass line, in straight eighths. He drifts between about 115 and 130, so all the scores here are at 120.",
@@ -67,14 +62,6 @@ export const washAway: Tune = {
       title: "Chorus",
       start: 275,
       end: 287,
-      voicings: [
-        { chord: "A♭maj7", left: "A♭, low then high", right: "E♭ G A♭ C" },
-        { chord: "B♭m7", left: "low B♭", right: "F A♭ D♭" },
-        { chord: "Cm7", left: "C, low and high", right: "G B♭ E♭" },
-        { chord: "F7", left: "F, then the F below", right: "E♭ A C E♭" },
-        { chord: "Walk-up", left: "octaves: B♭ C D♭ D E♭", right: "the same in octaves" },
-        { chord: "E♭7♯9", left: "low E♭ octave", right: "G D♭ F♯" },
-      ],
       notes: [
         "It starts like the verse. F7, the six dominant, is the first new chord, and E♭–E in the bass leads up to it.",
         "The walk-up is the hook of the song, and the whole band plays it. The E♭7♯9 hits on the “and” of 2.",
@@ -98,14 +85,6 @@ export const washAway: Tune = {
       title: "Walk-up with chords",
       start: 223,
       end: 256,
-      voicings: [
-        { chord: "B♭m7", left: "B♭ octave", right: "A♭ B♭ D♭ F A♭" },
-        { chord: "A♭/C", left: "C octave", right: "A♭ C E♭ A♭" },
-        { chord: "D♭add9", left: "D♭ octave", right: "A♭ D♭ E♭ F A♭" },
-        { chord: "Ddim", left: "D octave", right: "D F A♭" },
-        { chord: "D♭/E♭", left: "E♭ octave", right: "A♭ B♭ D♭ F A♭ (same as B♭m7)" },
-        { chord: "E♭7♯9", left: "low E♭ octave", right: "G D♭ F♯" },
-      ],
       notes: [
         "This is what the piano plays while the band plays the walk-up. A♭ stays on top the whole way.",
         "The voicings are from his slow version; the middle of D♭add9 is hard to see. He plays the five chords in time at 4:02. The last chord’s place is from the chorus.",
@@ -125,13 +104,6 @@ export const washAway: Tune = {
       title: "Tag",
       start: 303,
       end: 316,
-      voicings: [
-        { chord: "Walk-up", left: "octaves: B♭ C D♭ D E♭", right: "the same in octaves" },
-        { chord: "E♭7♯9", left: "low E♭ octave", right: "G D♭ F♯" },
-        { chord: "Walk-up, a step higher", left: "octaves: C D E♭ E F", right: "the same in octaves" },
-        { chord: "F7♯9", left: "low F octave", right: "A E♭ G♯" },
-        { chord: "A♭maj7", left: "not clear (A♭ would fit)", right: "E♭ G A♭ C" },
-      ],
       notes: [
         "The walk-up three times: as in the chorus, a whole step higher, then back down.",
         "He stretches the time while he sings, so the score is steadier than the clip.",

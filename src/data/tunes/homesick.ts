@@ -28,15 +28,6 @@ export const homesick: Tune = {
       title: "Riff",
       start: 1438,
       end: 1454,
-      voicings: [
-        { chord: "Run", left: "E♭ (thumb), start and end", right: "F, D♭, B♭ in turn" },
-        { chord: "A♭/E♭", left: "E♭ (thumb)", right: "A♭ C" },
-        { chord: "E♭", left: "E♭ (thumb)", right: "G♭ B♭, then G B♭" },
-        { section: "Low notes (bars 3 to 6)" },
-        { chord: "E♭", left: "low E♭ octave", right: "the riff" },
-        { chord: "D♭", left: "low D♭ octave", right: "the riff" },
-        { chord: "A♭", left: "low A♭, one note", right: "the riff" },
-      ],
       notes: [
         "The left thumb plays every E♭ in the riff, and the right hand plays the rest. Each fast run passes from left to right and back.",
         "From bar 3 the left hand jumps down for two low hits, the first a sixteenth before the bar line, then back up for the next E♭. The E♭ and D♭ octaves are out of the picture, so they are read from the sound, and the upper D♭ is a guess.",
@@ -60,11 +51,6 @@ export const homesick: Tune = {
       title: "Riff, slowed down",
       start: 1433,
       end: 1438,
-      voicings: [
-        { chord: "Run", left: "E♭ (thumb), start and end", right: "F, B♭, D♭, B♭ in turn" },
-        { chord: "A♭/E♭", left: "E♭ (thumb)", right: "A♭ C" },
-        { chord: "E♭", left: "E♭ (thumb)", right: "G♭ B♭, then G B♭" },
-      ],
       notes: [
         "The slow run has one more note: B♭ comes before and after D♭. At full speed the first B♭ drops out.",
         "He plays this freely, speeding up in the second run, so use it for the notes and the hands. For the rhythm, use the full-speed version.",

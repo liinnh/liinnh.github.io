@@ -45,12 +45,6 @@ export const doNothingWithMe: Tune = {
       title: "Intro and verse",
       start: 1646,
       end: 1688,
-      voicings: [
-        { chord: "Bmaj7", left: "B octave", right: "F♯ A♯ B D♯" },
-        { chord: "Cdim7", left: "C octave", right: "F♯ A C D♯" },
-        { chord: "C♯m9", left: "C♯ octave", right: "E G♯ B D♯" },
-        { chord: "Em6/F♯", left: "low F♯ octave", right: "G B C♯ E" },
-      ],
       notes: [
         "The same four chords go around the whole time. He holds them first, humming the tune, then starts the groove a little faster.",
         "In the verse the little finger plays the low note, and the thumb taps short notes an octave up. A quick G or E♯ leads into some of the chords. The sixteenths have a light swing.",
@@ -80,17 +74,6 @@ export const doNothingWithMe: Tune = {
       title: "End of the verse and pre-chorus",
       start: 1717,
       end: 1750,
-      voicings: [
-        { section: "End of the verse" },
-        { chord: "Em6/F♯, Em6/G", left: "F♯ octave, then G octave", right: "G B C♯ E" },
-        { chord: "G♯m7", left: "G♯ octave", right: "F♯ G♯ B D♯" },
-        { chord: "B7/A", left: "A octave", right: "B D♯ F♯ B, then the same an octave up" },
-        { section: "Pre-chorus" },
-        { chord: "E♯m7♭5", left: "E♯ octave", right: "G♯ B D♯" },
-        { chord: "E7", left: "E", right: "G♯ B D" },
-        { chord: "Em6", left: "E", right: "G B C♯ E" },
-        { chord: "A9", left: "A octave", right: "G B C♯ E (doesn’t move)" },
-      ],
       notes: [
         "The first bar is the last bar of the verse. The bass walks up in half steps, F♯ G G♯ A, and the A comes an eighth early.",
         "He calls the first pre-chorus chord F half-diminished. It’s written as E♯ to fit the key.",

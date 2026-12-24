@@ -95,12 +95,6 @@ export const heartburn: Tune = {
       title: "Main groove",
       start: 767,
       end: 779,
-      voicings: [
-        { chord: "E♭7♯9", left: "low E♭", right: "G D♭ E♭ F♯" },
-        { chord: "A♭7", left: "A♭", right: "G♭ A♭ C E♭" },
-        { chord: "D♭/A♭", left: "A♭", right: "F A♭ D♭" },
-        { chord: "E♭m7 (passing)", left: "A♭", right: "G♭ B♭ D♭ E♭" },
-      ],
       notes: [
         "One chord per bar, E♭7♯9 to A♭7, around and around. A♭7 always lands a sixteenth early, before the bar line.",
         "The bass walks up to A♭ through G the first time and through A the second time.",
@@ -120,11 +114,6 @@ export const heartburn: Tune = {
       title: "Riffs over the groove",
       start: 786,
       end: 832,
-      voicings: [
-        { chord: "Horn notes", left: "B♭ D", right: "A♭ C♯ (stacks up to B♭7♯9)" },
-        { chord: "Clav run", left: "none", right: "G♭ F E♭ D♭ B♭ A♭, then G♭ E♭ D♭ B♭ A♭ G♭" },
-        { chord: "Unison riff", left: "none", right: "B C E♭ G♭ F E♭ D♭ A♭ G♭" },
-      ],
       notes: [
         "The horn notes are free: play B♭, A♭, D, C♯ one at a time and let them ring.",
         "The clav run and the unison riff both go over A♭7, in straight sixteenths. The right hand plays the whole clav run, even where it drops into the bass staff.",
@@ -147,15 +136,6 @@ export const heartburn: Tune = {
       title: "Verse into chorus",
       start: 936,
       end: 968,
-      voicings: [
-        { section: "Verse" },
-        { chord: "B♭7", left: "B♭ A♭", right: "D F, then B♭ on top" },
-        { chord: "E♭/B♭", left: "B♭ A♭ (held)", right: "E♭ G B♭" },
-        { section: "Chorus (new chords)" },
-        { chord: "A♭7 (higher)", left: "A♭", right: "G♭ C E♭ G♭, or A♭ C E♭ G♭" },
-        { chord: "Fm7", left: "F octave", right: "A♭ C E♭ A♭, then F inside" },
-        { chord: "B♭7♯9", left: "low B♭", right: "D A♭ B♭ C♯" },
-      ],
       notes: [
         "The verse sits on B♭7, the five chord. Crush D♭ into D on beat 1, and answer with E♭/B♭ at the end of the bar.",
         "The chorus is the main groove for six bars, then Fm7 and B♭7♯9 lead back around. He slides down the black keys into bars 1 and 3.",
@@ -185,10 +165,6 @@ export const heartburn: Tune = {
       title: "Full band line",
       start: 990,
       end: 1000,
-      voicings: [
-        { chord: "First time", left: "low E♭, G♭ G A♭, A B♭", right: "ends B♭ D♭ D, up to E♭" },
-        { chord: "Second time", left: "same", right: "ends B♭ G♭ G, down to E♭" },
-      ],
       notes: [
         "One line, down low, split between the hands. The whole band plays it together.",
         "It’s straight sixteenths in groups of three, and most groups start just after the beat.",
@@ -208,13 +184,6 @@ export const heartburn: Tune = {
       title: "Bridge",
       start: 1067,
       end: 1114,
-      voicings: [
-        { chord: "Cm7", left: "C octave", right: "G B♭ C E♭" },
-        { chord: "A♭7", left: "A♭ octave", right: "G♭ A♭ C E♭" },
-        { chord: "E♭7♯9", left: "low E♭ octave", right: "G D♭ E♭ F♯" },
-        { chord: "F9", left: "F octave", right: "A C E♭ G" },
-        { chord: "B♭7♯9", left: "B♭ octave", right: "D A♭ B♭ C♯" },
-      ],
       notes: [
         "The horn line goes over the two E♭7♯9 bars. All its notes are black keys: the E♭ minor pentatonic scale. The score skips from there to the full bridge.",
         "From Cm7 to A♭7 the top notes stay put and only the bottom two move.",
@@ -240,13 +209,6 @@ export const heartburn: Tune = {
       title: "Outro",
       start: 1140,
       end: 1191,
-      voicings: [
-        { chord: "Top", left: "none", right: "E♭ D♭ B♭ A♭ G♭ E♭" },
-        { chord: "Middle", left: "none", right: "B♭ A♭ G♭ F E♭ C" },
-        { chord: "Bottom", left: "none", right: "G♭ F E♭ D♭ C A♭" },
-        { chord: "B♭7♯9", left: "B♭ octave", right: "D A♭ B♭ C♯" },
-        { chord: "E♭7♯9", left: "low E♭ octave", right: "G D♭ E♭ F♯" },
-      ],
       notes: [
         "The outro is the main groove, building, with this three-part vocal line over it. All three parts have the same rhythm.",
         "He scoops into some notes from just below. That’s left out here to keep the lines clear.",

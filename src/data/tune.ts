@@ -1,4 +1,4 @@
-// One tune on /practice/comping. Its ABC score drives both the sheet music and the
+// One tune on /practice/keys-transcriptions. Its ABC score drives both the sheet music and the
 // player, so fixing a note here fixes it in both places.
 export interface TunePart {
   id: string;
@@ -6,8 +6,6 @@ export interface TunePart {
   /** Clip start and end, in seconds. */
   start: number;
   end: number;
-  /** Table rows; a `section` row is a subheading. */
-  voicings: ({ chord: string; left: string; right: string } | { section: string })[];
   notes: string[];
   abc: string;
 }

@@ -29,12 +29,6 @@ export const alibi: Tune = {
       title: "Bass line and chords",
       start: 585,
       end: 622,
-      voicings: [
-        { chord: "Dm7", left: "D", right: "C D F A" },
-        { chord: "B♭maj9", left: "B♭ octave", right: "B♭ C D F, then A on top" },
-        { chord: "Gm9", left: "G octave", right: "F B♭ D F, then A on top" },
-        { chord: "A7", left: "A octave", right: "G C♯ E A" },
-      ],
       notes: [
         "He says this bass line is pretty much the whole song: one bar each of D, B♭, G, and A. The sixteenths are swung, so the notes around beat 3 land just before the beat and just after it.",
         "The last note of each bar leads into the next root.",
@@ -64,13 +58,6 @@ export const alibi: Tune = {
       title: "Pre-chorus",
       start: 661,
       end: 681,
-      voicings: [
-        { chord: "G7", left: "G octave", right: "F B D G, or F B D F" },
-        { chord: "A♭7", left: "A♭ octave", right: "G♭ C E♭ G♭" },
-        { chord: "A7", left: "A octave", right: "G C♯ E A" },
-        { chord: "E♭maj7", left: "E♭ above middle C", right: "G B♭ D, or D G B♭ D" },
-        { chord: "Dm7", left: "D below middle C", right: "C F A C" },
-      ],
       notes: [
         "A♭7 lands on beat 2, with G7 just before it. At 10:31 he claps beats 3 and 4 after it.",
         "The bass and inner notes slide up by half steps. The top note is F or G, then G♭, then A. The small note is a quick slide from B♭ to B.",
@@ -93,9 +80,6 @@ export const alibi: Tune = {
       title: "The E♭maj7 chord",
       start: 654,
       end: 662,
-      voicings: [
-        { chord: "E♭maj9", left: "low E♭ B♭ E♭", right: "F G B♭ D, then the same notes an octave up each time" },
-      ],
       notes: [
         "This is how he first shows the E♭ chord: one long sweep from low E♭ to high G, with the pedal down. He calls it E♭maj7. The F makes it a ninth.",
         "The left hand crosses over the right to help on the way up. The camera turns away, so the upper notes are from the sound.",

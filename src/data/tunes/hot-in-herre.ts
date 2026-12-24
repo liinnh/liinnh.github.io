@@ -38,13 +38,6 @@ export const hotInHerre: Tune = {
       title: "Verse",
       start: 1488,
       end: 1501,
-      voicings: [
-        { chord: "E♭m7", left: "E♭", right: "B♭ D♭ E♭ G♭" },
-        { chord: "G♭6", left: "G♭", right: "B♭ D♭ E♭ G♭ (doesn’t move)" },
-        { chord: "D♭/F", left: "F", right: "A♭ D♭ F" },
-        { chord: "F7", left: "F", right: "A C E♭ F" },
-        { chord: "E7", left: "E", right: "G♯ B D E" },
-      ],
       notes: [
         "Straight sixteenths with a hard backbeat. He smacks the chords on 2 and 4.",
         "Each new bass note comes a sixteenth early, just before beats 3 and 1. The small 8 under the bass clef means the left hand sounds an octave lower.",
@@ -67,17 +60,6 @@ export const hotInHerre: Tune = {
       title: "Chorus and tag",
       start: 1501,
       end: 1528,
-      voicings: [
-        { section: "Chorus" },
-        { chord: "E♭m7", left: "E♭", right: "B♭ D♭ E♭ G♭, then G♭ B♭ D♭ E♭" },
-        { chord: "A♭7", left: "A♭", right: "G♭ C E♭ G♭, then G♭ A♭ C E♭" },
-        { chord: "D♭7", left: "D♭", right: "F C♭ D♭ F" },
-        { chord: "B7", left: "B", right: "A D♯ F♯" },
-        { section: "Tag" },
-        { chord: "E♭m7", left: "E♭", right: "B♭ D♭ E♭ G♭" },
-        { chord: "A♭7", left: "A♭", right: "G♭ C E♭ G♭ A♭" },
-        { chord: "B7", left: "B", right: "A D♯ F♯" },
-      ],
       notes: [
         "The bass moves to each new chord a sixteenth early, then plays it again with the right hand. The quieter bass notes are hard to hear, so treat them as a guide.",
         "The second time around, the right hand moves down so its thumb stays on G♭ for both chords. He says C♯7 for D♭7.",

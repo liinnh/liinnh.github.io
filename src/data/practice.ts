@@ -11,10 +11,10 @@ export interface PracticeSection {
 
 export const practiceSections: PracticeSection[] = [
   {
-    slug: "comping",
+    slug: "keys-transcriptions",
     num: "01",
-    title: "Comping",
-    blurb: "Voicings, rhythms, and ways to back up a tune.",
+    title: "Keys transcriptions",
+    blurb: "What the keys play, song by song, with sheet music and video clips.",
     tint: "#5b7fd6",
     cover: { src: "/images/practice/kind-of-blue.jpg", album: "Kind of Blue", artist: "Miles Davis" },
   },

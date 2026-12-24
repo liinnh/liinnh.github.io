@@ -19,25 +19,45 @@ import { washAway } from "./tunes/wash-away";
 import { whereItStartedFrom } from "./tunes/where-it-started-from";
 import { whoeverYouAre } from "./tunes/whoever-you-are";
 
-// Tunes on /practice/comping, in page order.
-export const tunes: Tune[] = [
-  probablyUp,
-  heartburn,
-  hotInHerre,
-  more,
-  getBusy,
-  tryTune,
-  whoeverYouAre,
-  washAway,
-  meAndYou,
-  alibi,
-  mistyMorning,
-  whereItStartedFrom,
-  homesick,
-  ohNo,
-  godOnlyKnows,
-  playAround,
-  superficial,
-  doNothingWithMe,
-  cold,
+export interface Genre {
+  id: string;
+  title: string;
+  tunes: Tune[];
+}
+
+// Tabs on /practice/keys-transcriptions, with their tunes in page order.
+export const genres: Genre[] = [
+  {
+    id: "funky",
+    title: "Funky",
+    tunes: [
+      probablyUp,
+      heartburn,
+      hotInHerre,
+      more,
+      getBusy,
+      alibi,
+      homesick,
+      doNothingWithMe,
+    ],
+  },
+  {
+    id: "soul-pop",
+    title: "Soul & pop",
+    tunes: [
+      whoeverYouAre,
+      washAway,
+      meAndYou,
+      whereItStartedFrom,
+      ohNo,
+      godOnlyKnows,
+      playAround,
+      superficial,
+    ],
+  },
+  {
+    id: "ballads",
+    title: "Ballads",
+    tunes: [tryTune, mistyMorning, cold],
+  },
 ];

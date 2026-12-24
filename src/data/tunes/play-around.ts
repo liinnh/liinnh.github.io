@@ -36,15 +36,6 @@ export const playAround: Tune = {
       title: "Verse",
       start: 343,
       end: 396,
-      voicings: [
-        { chord: "G", left: "G D G", right: "B D G" },
-        { chord: "Gaug", left: "G octave", right: "B D♯ G" },
-        { chord: "G6", left: "G octave", right: "B E G" },
-        { chord: "B7", left: "B octave", right: "A B D♯ F♯ A" },
-        { chord: "C", left: "C octave", right: "G C E G" },
-        { chord: "F9", left: "F octave", right: "G A C E♭ G" },
-        { chord: "G7", left: "low G octave", right: "B D F G" },
-      ],
       notes: [
         "One inside note climbs D, D♯, E while B and G stay put. Some verses go straight to B7. Others climb once more to F (G7) and touch B7 on beat 4.",
         "In B7 the thumb covers A and B together. After C, people often play C minor, but he plays F9.",
@@ -70,15 +61,6 @@ export const playAround: Tune = {
       title: "Middle section",
       start: 403,
       end: 446,
-      voicings: [
-        { chord: "G7", left: "low G octave", right: "B D F G" },
-        { chord: "G7♯9/B", left: "B octave", right: "B F G B♭" },
-        { chord: "C7", left: "C octave", right: "G B♭ E G" },
-        { chord: "C, second time", left: "C octave", right: "G E G, then C7" },
-        { chord: "B7/D♯", left: "D♯ octave", right: "A B D♯ F♯ A" },
-        { chord: "Em7", left: "E octave", right: "B D E G" },
-        { chord: "G7/D", left: "D", right: "B D F G" },
-      ],
       notes: [
         "Straight eighths. The left hand taps the bass alone just before beat 4, then lets go as the right hand lands a short chord.",
         "The C chords come in on beat 2, not beat 1. The bass note he calls E♭ is the D♯.",
@@ -100,13 +82,6 @@ export const playAround: Tune = {
       title: "Bridge",
       start: 454,
       end: 493,
-      voicings: [
-        { chord: "E♭maj7", left: "E♭ G B♭ D", right: "G B♭, then the melody" },
-        { chord: "E♭maj7, second time", left: "E♭ G B♭", right: "D G B♭" },
-        { chord: "Gm7", left: "G octave, an octave lower on beat 4", right: "B♭ D F G" },
-        { chord: "Am7", left: "low A octave", right: "G C E G" },
-        { chord: "D7", left: "D", right: "C F♯ A" },
-      ],
       notes: [
         "E♭maj7 to Gm7 pulls the song toward G minor. Am7 to D7 snaps it back to G major.",
         "The small F slides up to F♯ inside the D7.",
@@ -130,12 +105,6 @@ export const playAround: Tune = {
       title: "High riff and back to G",
       start: 557,
       end: 593,
-      voicings: [
-        { chord: "Am7", left: "A C E G", right: "melody" },
-        { chord: "D7", left: "D F♯ A C", right: "riff, ending on C F♯ C" },
-        { chord: "Daug", left: "D F♯ A♯", right: "D F♯ A♯ D" },
-        { chord: "G", left: "G D G", right: "D G B D" },
-      ],
       notes: [
         "The first line falls to B♭, from G minor. The answer falls to B, back in G major.",
         "The D7 riff is straight eighths. The fifth note is A only the first time. After that he plays D.",

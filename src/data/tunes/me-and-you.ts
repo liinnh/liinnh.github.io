@@ -39,12 +39,6 @@ export const meAndYou: Tune = {
       title: "Chorus, plain chords",
       start: 357,
       end: 370,
-      voicings: [
-        { chord: "G", left: "low G octave", right: "B D G" },
-        { chord: "D", left: "D", right: "A D F♯" },
-        { chord: "Am7", left: "low A", right: "G A C E G" },
-        { chord: "C", left: "C", right: "G C E G" },
-      ],
       notes: [
         "The four chorus chords: 1, 5, 2 minor, 4. He talks over them, so the score is in steady time and the clip is not.",
       ],
@@ -62,15 +56,6 @@ export const meAndYou: Tune = {
       title: "Chorus",
       start: 486,
       end: 499,
-      voicings: [
-        { chord: "G", left: "low G octave", right: "G B D G" },
-        { chord: "G/B", left: "low B", right: "G B D G, then G D G in bar 3" },
-        { chord: "Dadd4", left: "D", right: "A D F♯ G" },
-        { chord: "A♭dim", left: "low A♭ octave", right: "A♭ B D G" },
-        { chord: "Am7", left: "low A octave", right: "G A C E G" },
-        { chord: "C", left: "C octave", right: "G C E G" },
-        { chord: "C/D", left: "D", right: "G C E G" },
-      ],
       notes: [
         "This is his “wall of G’s”: the little finger stays on G through every chord, and the bass moves underneath.",
         "The chord just before each bar line is a passing chord. It comes a sixteenth after beat 4, and the sixteenths are straight. He claps on beat 2.",
@@ -92,14 +77,6 @@ export const meAndYou: Tune = {
       title: "Verse",
       start: 525,
       end: 536,
-      voicings: [
-        { chord: "G", left: "low G octave", right: "G B D G, then B D G at the end" },
-        { chord: "B7", left: "low B, then the octave", right: "A B D♯ F♯ A" },
-        { chord: "C", left: "C octave", right: "G C E G" },
-        { chord: "Am7", left: "low A octave", right: "G A C E G" },
-        { chord: "G/D", left: "low D, then the D above it", right: "G B D G" },
-        { chord: "Dadd4", left: "D", right: "A D F♯ G" },
-      ],
       notes: [
         "From bar 3 there are two chords per bar, and the second one comes a sixteenth before beat 3.",
         "G/D to D is his “one over five to five.” The bass stays on D while the chord above it changes.",
@@ -121,13 +98,6 @@ export const meAndYou: Tune = {
       title: "Pre-chorus",
       start: 538,
       end: 550,
-      voicings: [
-        { chord: "Am7", left: "low A octave", right: "G A C E G" },
-        { chord: "Bm7", left: "low B octave", right: "A B D F♯ A" },
-        { chord: "A♭dim", left: "low A♭ octave", right: "A♭ B D" },
-        { chord: "C", left: "C octave", right: "C E G" },
-        { chord: "C/D", left: "D octave", right: "C E G (doesn’t move)" },
-      ],
       notes: [
         "A walk up in minor chords: Am7 and Bm7 for a bar each, then half a bar each, then C and D.",
         "Bars 1 and 2 use the chorus rhythm. The chords on beat 2 are soft. Bar 3 uses the verse rhythm.",

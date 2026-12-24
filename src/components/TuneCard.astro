@@ -45,24 +45,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
               >
             </div>
 
-            <table class="voicings">
-              <thead><tr><th>Chord</th><th>Left</th><th>Right, low to high</th></tr></thead>
-              <tbody>
-                {
-                  part.voicings.map((v) =>
-                    "section" in v ? (
-                      <tr class="voicing-section"><th colspan="3" scope="colgroup">{v.section}</th></tr>
-                    ) : (
-                      <tr>
-                        <th scope="row">{v.chord}</th>
-                        <td>{v.left}</td>
-                        <td>{v.right}</td>
-                      </tr>
-                    )
-                  )
-                }
-              </tbody>
-            </table>
             <ul class="notes">
               {part.notes.map((n) => <li>{n}</li>)}
             </ul>
@@ -80,74 +62,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   }
   <p class="credit">Transcribed by ear and eye from “{credit}”.</p>
 </article>
-
-<script>
-  import abcjs from "abcjs";
-  import "abcjs/abcjs-audio.css";
-  import { addPlaying, drawTremolos, toDisplay } from "../lib/ornaments";
-
-  const players: any[] = [];
-
-  document.querySelectorAll<HTMLElement>(".part").forEach((card) => {
-    const paper = card.querySelector<HTMLElement>(".paper")!;
-    const status = card.querySelector<HTMLElement>(".player-status")!;
-    const midi = card.querySelector<HTMLAnchorElement>(".midi")!;
-    const frame = card.querySelector<HTMLIFrameElement>("iframe")!;
-    const source = paper.dataset.abc!;
-    const { abc, spots } = toDisplay(source);
-
-    card.querySelector(".replay")!.addEventListener("click", () => {
-      const url = new URL(frame.src);
-      url.searchParams.set("autoplay", "1");
-      frame.src = url.href;
-    });
-
-    const [tune] = abcjs.renderAbc(paper, abc, {
-      responsive: "resize",
-      add_classes: true,
-      staffwidth: 640,
-      paddingleft: 0,
-      paddingright: 3, // keeps the last bar line of a full row from being cut off
-      paddingtop: 4,
-      paddingbottom: 4,
-      ariaLabel: "Sheet music",
-    });
-
-    drawTremolos(paper, tune, spots);
-    addPlaying(tune, abc, spots);
-
-    const clear = () =>
-      paper.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
-
-    const audio = { chordsOff: true, soundFontUrl: "/audio/piano/" };
-    const file = abcjs.synth.getMidiFile(tune, { ...audio, midiOutputType: "binary" }) as unknown as BlobPart;
-    midi.href = URL.createObjectURL(new Blob([file], { type: "audio/midi" }));
-    midi.hidden = false;
-
-    if (!abcjs.synth.supportsAudio()) {
-      status.textContent = "This browser can't play the score. You can still download the MIDI.";
-      return;
-    }
-    const control = new abcjs.synth.SynthController();
-    players.push(control);
-    control.load(
-      card.querySelector<HTMLElement>(".player")!,
-      {
-        // one part at a time
-        onStart: () => players.forEach((p) => p !== control && p.isStarted && p.pause()),
-        onEvent: (ev: any) => {
-          clear();
-          ev?.elements?.flat().forEach((n: Element) => n.classList.add("playing"));
-        },
-        onFinished: clear,
-      } as any,
-      { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true }
-    );
-    control.setTune(tune, false, audio as any).catch(() => {
-      status.textContent = "The piano sounds didn't load. Reload the page to try again.";
-    });
-  });
-</script>
 
 <style>
   .tune {
@@ -231,34 +145,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   }
   .replay:hover {
     border-color: var(--accent);
-  }
-  .voicings {
-    width: 100%;
-    margin-top: 1.5rem;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    text-align: left;
-  }
-  .voicings th,
-  .voicings td {
-    padding: 0.5rem 0.75rem 0.5rem 0;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .voicings thead th {
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  .voicings tbody th {
-    font-weight: 600;
-    color: var(--text-strong);
-    white-space: nowrap;
-  }
-  .voicings .voicing-section th {
-    padding-top: 1.25rem;
-    font-weight: 700;
   }
   .notes {
     margin-top: 1rem;
