@@ -10,6 +10,7 @@ import { more } from "./tunes/more";
 import { probablyUp } from "./tunes/probably-up";
 import { tryTune } from "./tunes/try";
 import { washAway } from "./tunes/wash-away";
+import { whereItStartedFrom } from "./tunes/where-it-started-from";
 import { whoeverYouAre } from "./tunes/whoever-you-are";
 
 // Tunes on /practice/comping, in page order.
@@ -25,5 +26,6 @@ export const tunes: Tune[] = [
   meAndYou,
   alibi,
   mistyMorning,
+  whereItStartedFrom,
   homesick,
 ];
