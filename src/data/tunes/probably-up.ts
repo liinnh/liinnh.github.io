@@ -35,7 +35,7 @@ export const probablyUp: Tune = {
         55,
         `[V:RH] [P:Intro] "Cm7"!arpeggio![EGB]2 (3:2:3[gg']2[dd']2[Gg]2- (3:2:4[Gg]DE/=E/ | "F7"(3:2:2F2{c}d c2- c"F7"[Ec] "E7"[=D=B]"Eb7"[_D_B] |
 [V:LH] !arpeggio![C,E,G,B,]8 | !arpeggio![F,A,CE]4- [F,A,CE][F,,F,] [=E,,=E,][_E,,_E,] |
-[V:RH] "Dm7"[CFAc]2 (3:2:2z2[ff']- (3:2:2[ff']2F (3:2:4{c}d/f/gf | [Q:"Moving ahead" 1/4=88] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} |
+[V:RH] "Dm7"[CFAc]2 (3:2:2[gg']2[ff']- (3:2:2[ff']2F (3:2:4{c}d/f/gf | [Q:"Moving ahead" 1/4=88] "G7b9"${tremolo("_A", "_a")} ${tremolo("G", "g")} ${tremolo("F", "f")} ${tremolo("_E", "_e")} |
 [V:LH] [D,,D,]2 !arpeggio![D,F,A,C]6 | ${quietTempo(88)}[F,_A,=B,D]2 [F,A,B,D]2 [F,A,B,D]2 [F,A,B,D]2 |
 [V:RH] [Q:"In time" 1/4=95] "Em7b5"${eighths("[=EGBd]", 8)} | ${eighths("[=EGBd]", 8)} |
 [V:LH] ${quietTempo(95)}[=E,G,B,D]8 | [=E,G,B,D]8 |
