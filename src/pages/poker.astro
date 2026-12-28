@@ -1,6 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { gridHands } from "../data/hand-ranking";
+
+const RANKS = "AKQJT98765432";
+const isSuited = (hand: string) => hand.endsWith("s");
+const isOffsuit = (hand: string) => hand.endsWith("o");
+const isBroadway = (hand: string) => /^[AKQJT]{2}/.test(hand);
+/** How far apart the two ranks are: 1 for connectors, 2 for one-gappers. */
+const gap = (hand: string) => RANKS.indexOf(hand[1]) - RANKS.indexOf(hand[0]);
+
+const groups = [
+  { name: "Pairs", has: (hand: string) => gap(hand) === 0 },
+  { name: "Suited aces", has: (hand: string) => hand[0] === "A" && isSuited(hand) },
+  { name: "Offsuit aces", has: (hand: string) => hand[0] === "A" && isOffsuit(hand) },
+  { name: "Suited kings", has: (hand: string) => hand[0] === "K" && isSuited(hand) },
+  { name: "Suited broadways", has: (hand: string) => isBroadway(hand) && isSuited(hand) },
+  { name: "Offsuit broadways", has: (hand: string) => isBroadway(hand) && isOffsuit(hand) },
+  { name: "Suited connectors", has: (hand: string) => gap(hand) === 1 && isSuited(hand) },
+  { name: "Suited one-gappers", has: (hand: string) => gap(hand) === 2 && isSuited(hand) },
+].map(({ name, has }) => ({ name, hands: gridHands.filter(has) }));
 ---
 
 <Layout title="Top hands" description="Poker starting hand quiz" noindex>
@@ -22,12 +40,24 @@ import { gridHands } from "../data/hand-ranking";
       }
     </div>
 
-    <ul class="legend" id="legend">
-      <li><span class="key" data-result="hit"></span>Right</li>
-      <li><span class="key" data-result="missed"></span>Missed</li>
-      <li><span class="key" data-result="extra"></span>Too weak</li>
-      <li><span class="key" data-result="close"></span>Close call, not scored</li>
-    </ul>
+    <div class="under">
+      <div class="groups" role="group" aria-label="Quick select">
+        {
+          groups.map(({ name, hands }) => (
+            <button type="button" class="group" data-hands={hands.join(" ")} aria-pressed="false">
+              {name}
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="legend" id="legend">
+        <li><span class="key" data-result="hit"></span>Right</li>
+        <li><span class="key" data-result="missed"></span>Missed</li>
+        <li><span class="key" data-result="extra"></span>Too weak</li>
+        <li><span class="key" data-result="close"></span>Close call, not scored</li>
+      </ul>
+    </div>
 
     <div class="actions">
       <button type="button" class="btn btn-main" id="main">Check</button>
@@ -133,7 +163,8 @@ import { gridHands } from "../data/hand-ranking";
       cursor: pointer;
     }
     .cell:focus-visible,
-    .btn:focus-visible {
+    .btn:focus-visible,
+    .group:focus-visible {
       outline: 2px solid var(--link);
       outline-offset: 2px;
       z-index: 1;
@@ -172,13 +203,48 @@ import { gridHands } from "../data/hand-ranking";
       color: var(--text);
     }
 
+    /* Quick select and the legend share a spot, so checking doesn't move the buttons */
+    .under {
+      display: grid;
+      margin-top: 0.75rem;
+    }
+    .under > * {
+      grid-area: 1 / 1;
+    }
+    .groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .done .groups {
+      visibility: hidden;
+    }
+    .group {
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .group:hover {
+      border-color: var(--text-muted);
+    }
+    .group[aria-pressed="true"] {
+      background: var(--text-strong);
+      border-color: var(--text-strong);
+      color: var(--bg);
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
       gap: 0.25rem 1.1rem;
-      margin-top: 0.75rem;
+      align-content: start;
       font-size: 0.85rem;
-      visibility: hidden; /* keeps its space, so checking doesn't move the buttons */
+      visibility: hidden;
     }
     .done .legend {
       visibility: visible;
@@ -253,6 +319,11 @@ import { gridHands } from "../data/hand-ranking";
   const quiz = $("quiz");
   const grid = $("grid");
   const cells = [...grid.querySelectorAll<HTMLButtonElement>(".cell")];
+  const cellOf = new Map(cells.map((cell) => [cell.dataset.hand!, cell]));
+  const groups = [...document.querySelectorAll<HTMLButtonElement>(".group")].map((button) => ({
+    button,
+    cells: button.dataset.hands!.split(" ").map((hand) => cellOf.get(hand)!),
+  }));
   const handOf = (cell: HTMLElement) => cell.dataset.hand!;
   const isPicked = (cell: HTMLElement) => cell.getAttribute("aria-pressed") === "true";
 
@@ -264,10 +335,13 @@ import { gridHands } from "../data/hand-ranking";
   function showPicked() {
     const picked = cells.filter(isPicked).reduce((sum, cell) => sum + combos(handOf(cell)), 0);
     $("status").textContent = `Picked ${((picked / TOTAL_COMBOS) * 100).toFixed(1)}%`;
+    groups.forEach(({ button, cells }) => {
+      button.setAttribute("aria-pressed", String(cells.every(isPicked)));
+    });
   }
 
-  function setPicked(cell: HTMLElement, picked: boolean) {
-    cell.setAttribute("aria-pressed", String(picked));
+  function setPicked(picked: boolean, ...targets: HTMLElement[]) {
+    targets.forEach((cell) => cell.setAttribute("aria-pressed", String(picked)));
     showPicked();
   }
 
@@ -319,6 +393,11 @@ import { gridHands } from "../data/hand-ranking";
   $("main").addEventListener("click", () => (done ? newRound() : check()));
   $("clear").addEventListener("click", clear);
 
+  // A group adds all its hands, or removes them if they're all picked already.
+  groups.forEach(({ button, cells }) => {
+    button.addEventListener("click", () => setPicked(!cells.every(isPicked), ...cells));
+  });
+
   // Click a hand to toggle it, or drag to paint: the first cell decides whether
   // the drag adds or removes.
   let painting: boolean | null = null;
@@ -326,7 +405,7 @@ import { gridHands } from "../data/hand-ranking";
 
   function paintAt(x: number, y: number) {
     const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>(".cell");
-    if (cell && painting !== null && isPicked(cell) !== painting) setPicked(cell, painting);
+    if (cell && painting !== null && isPicked(cell) !== painting) setPicked(painting, cell);
   }
 
   grid.addEventListener("pointerdown", (event) => {
@@ -334,7 +413,7 @@ import { gridHands } from "../data/hand-ranking";
     if (done || !cell || !event.isPrimary || event.button !== 0) return;
     painting = !isPicked(cell);
     last = { x: event.clientX, y: event.clientY };
-    setPicked(cell, painting);
+    setPicked(painting, cell);
   });
   window.addEventListener("pointermove", (event) => {
     if (painting === null || !event.isPrimary) return;
@@ -352,7 +431,7 @@ import { gridHands } from "../data/hand-ranking";
   // Keyboard and screen readers: these clicks have no pointer behind them.
   grid.addEventListener("click", (event) => {
     const cell = (event.target as HTMLElement).closest<HTMLElement>(".cell");
-    if (!done && cell && event.detail === 0) setPicked(cell, !isPicked(cell));
+    if (!done && cell && event.detail === 0) setPicked(!isPicked(cell), cell);
   });
   grid.addEventListener("keydown", (event) => {
     const from = cells.indexOf(event.target as HTMLButtonElement);
