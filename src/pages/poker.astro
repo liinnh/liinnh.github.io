@@ -116,10 +116,15 @@ const groups = [
     .tally {
       color: var(--text-muted);
     }
-    /* Phones: too narrow for one line, so always use two */
-    @media (max-width: 480px) {
+    /* Too narrow for one line, so always use two */
+    @media (max-width: 600px) {
       .info {
         flex-direction: column;
+      }
+    }
+    @media (max-width: 350px) {
+      .info {
+        font-size: 0.85rem;
       }
     }
 
@@ -342,9 +347,7 @@ const groups = [
   let scores: number[] = [];
   let upcoming: number[] = []; // targets left in this game
 
-  function showPicked() {
-    const picked = cells.filter(isPicked).reduce((sum, cell) => sum + combos(handOf(cell)), 0);
-    $("status").textContent = `Picked ${((picked / TOTAL_COMBOS) * 100).toFixed(1)}%`;
+  function updateGroups() {
     groups.forEach(({ button, cells }) => {
       button.setAttribute("aria-pressed", String(cells.every(isPicked)));
     });
@@ -352,7 +355,7 @@ const groups = [
 
   function setPicked(picked: boolean, ...targets: HTMLElement[]) {
     targets.forEach((cell) => cell.setAttribute("aria-pressed", String(picked)));
-    showPicked();
+    updateGroups();
   }
 
   function clear() {
@@ -361,7 +364,7 @@ const groups = [
       cell.removeAttribute("data-result");
       cell.removeAttribute("aria-label");
     });
-    showPicked();
+    updateGroups();
   }
 
   const average = () => Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length);
@@ -390,12 +393,15 @@ const groups = [
     done = false;
     quiz.classList.remove("done");
     $("target").textContent = String(target);
+    $("status").textContent = "Tap or drag to pick hands";
     showTally();
     clear();
   }
 
   function check() {
-    const { results, score } = grade(target, new Set(cells.filter(isPicked).map(handOf)));
+    const picks = cells.filter(isPicked).map(handOf);
+    const picked = (picks.reduce((sum, hand) => sum + combos(hand), 0) / TOTAL_COMBOS) * 100;
+    const { results, score } = grade(target, new Set(picks));
     done = true;
     painting = null;
     quiz.classList.add("done");
@@ -408,7 +414,7 @@ const groups = [
     });
     scores.push(score);
     showTally();
-    summary = `Score ${score}% · exact cutoff ${cutoff(target).percent.toFixed(1)}%`;
+    summary = `Score ${score}% · picked ${picked.toFixed(1)}%, cutoff ${cutoff(target).percent.toFixed(1)}%`;
     $("status").textContent = summary;
   }
 
