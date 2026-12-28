@@ -68,27 +68,25 @@ const groups = [
       <h2 id="notes-title">Disclaimers</h2>
       <ul>
         <li>
-          <strong>There's no single “top X%”.</strong> This quiz ranks hands by all-in equity against
-          three random hands, a common choice in range tools like PokerStove and Equilab. Rank them
-          against one random hand instead and about 15% of the top 20% changes: A8o, A7o, A3s and 55
-          come in, while JTs, T9s, Q9s and QTo drop out.
+          Hands are ranked by all-in equity vs. three random hands (PokerStove and Equilab do
+          something similar). Other rankings will disagree with this one. Against one random hand,
+          for example, A8o, A7o, A3s and 55 make the top 20% and JTs, T9s, Q9s and QTo don't.
         </li>
         <li>
-          <strong>Squares aren't equal.</strong> Percentages and scores count combos: a pair is 6 of the
-          1,326 possible hands, a suited hand 4 and an offsuit hand 12.
+          Percentages go by combos, not squares on the grid. Of the 1,326 possible hands, each pair is
+          6, each suited hand is 4 and each offsuit hand is 12.
         </li>
         <li>
-          <strong>The cutoff is fuzzy.</strong> Hands near the line are almost tied, so anything within
-          1–2 points of it is a close call and isn't scored. Whole hands rarely add up to the exact
-          target either, so the answer stops at the nearest one.
+          You usually can't hit the percentage exactly, so the answer is whatever gets closest. Hands
+          within a point or two of the cutoff are basically tied and don't affect your score.
         </li>
         <li>
-          <strong>This isn't an opening chart.</strong> What to play depends on position, stack depth
-          and the action before you, and real ranges often mix strong hands with bluffs.
+          Please don't use this as an opening chart. What you should play depends on position, stack
+          depth and what's happened before you, and real ranges often have some bluffs in them.
         </li>
         <li>
-          <strong>All-in equity ignores playability.</strong> It undervalues hands like 76s, which play
-          well after the flop, and overvalues weak offsuit aces.
+          All-in equity also doesn't care how a hand plays postflop, so stuff like 76s ranks lower than
+          you'd expect and weak offsuit aces rank higher.
         </li>
       </ul>
     </section>
