@@ -34,11 +34,34 @@ import { gridHands } from "../data/hand-ranking";
       <button type="button" class="btn" id="clear">Clear</button>
     </div>
 
-    <p class="note">
-      Hands are ranked by all-in equity against three random hands, the order PokerStove and Equilab use
-      for “top X%”. Percentages count combos: a pair is 6 of the 1,326 possible hands, a suited hand 4
-      and an offsuit hand 12. This is raw hand strength, not an opening chart.
-    </p>
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Disclaimers</h2>
+      <ul>
+        <li>
+          <strong>There's no single “top X%”.</strong> This quiz ranks hands by all-in equity against
+          three random hands, a common choice in range tools like PokerStove and Equilab. Rank them
+          against one random hand instead and about 15% of the top 20% changes: A8o, A7o, A3s and 55
+          come in, while JTs, T9s, Q9s and QTo drop out.
+        </li>
+        <li>
+          <strong>Squares aren't equal.</strong> Percentages and scores count combos: a pair is 6 of the
+          1,326 possible hands, a suited hand 4 and an offsuit hand 12.
+        </li>
+        <li>
+          <strong>The cutoff is fuzzy.</strong> Hands near the line are almost tied, so anything within
+          1–2 points of it is a close call and isn't scored. Whole hands rarely add up to the exact
+          target either, so the answer stops at the nearest one.
+        </li>
+        <li>
+          <strong>This isn't an opening chart.</strong> What to play depends on position, stack depth
+          and the action before you, and real ranges often mix strong hands with bluffs.
+        </li>
+        <li>
+          <strong>All-in equity ignores playability.</strong> It undervalues hands like 76s, which play
+          well after the flop, and overvalues weak offsuit aces.
+        </li>
+      </ul>
+    </section>
   </div>
 
   <style>
@@ -197,11 +220,26 @@ import { gridHands } from "../data/hand-ranking";
       display: none;
     }
 
-    .note {
-      margin-top: 2rem;
-      font-size: 0.85rem;
+    .notes {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
       line-height: 1.6;
-      color: var(--text-muted);
+    }
+    .notes h2 {
+      font-size: 1.1rem;
+      margin: 0 0 0.75rem;
+    }
+    .notes ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+    }
+    .notes li::marker {
+      color: var(--marker);
+    }
+    .notes li + li {
+      margin-top: 0.5rem;
     }
   </style>
 </Layout>
