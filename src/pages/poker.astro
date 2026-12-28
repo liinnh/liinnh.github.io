@@ -23,12 +23,12 @@ const groups = [
 
 <Layout title="Top hands" description="Poker starting hand quiz" noindex>
   <div class="quiz" id="quiz">
-    <header class="head">
-      <h1 class="prompt">Pick the top <span id="target">–</span>% of hands</h1>
-      <p class="tally" id="tally"></p>
-    </header>
+    <h1 class="prompt">Pick the top <span id="target">–</span>% of hands</h1>
 
-    <p class="status" id="status" aria-live="polite"></p>
+    <div class="info">
+      <p class="tally" id="tally"></p>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
 
     <div class="grid" id="grid" role="group" aria-label="Starting hands">
       {
@@ -62,6 +62,7 @@ const groups = [
     <div class="actions">
       <button type="button" class="btn btn-main" id="main">Check</button>
       <button type="button" class="btn" id="clear">Clear</button>
+      <p class="final" id="final" role="status"></p>
     </div>
 
     <section class="notes" aria-labelledby="notes-title">
@@ -98,29 +99,28 @@ const groups = [
       margin: 0 auto;
       padding-top: 2rem;
     }
-    .head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.25rem 1rem;
-    }
     .prompt {
       font-size: clamp(1.5rem, 6vw, 2.1rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       margin: 0;
     }
-    .tally,
-    .status {
-      font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-    .status {
-      color: var(--text);
-      min-height: 1.7em;
+    .info {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-between;
       margin: 0.35rem 0 0.75rem;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .tally {
+      color: var(--text-muted);
+    }
+    /* Phones: too narrow for one line, so always use two */
+    @media (max-width: 480px) {
+      .info {
+        flex-direction: column;
+      }
     }
 
     .grid {
@@ -259,11 +259,13 @@ const groups = [
 
     .actions {
       display: flex;
+      align-items: center;
       gap: 0.6rem;
       margin-top: 1rem;
     }
     .btn {
       padding: 0.55rem 1.4rem;
+      white-space: nowrap;
       border-radius: 9999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -279,6 +281,13 @@ const groups = [
       background: var(--text-strong);
       border-color: var(--text-strong);
       color: var(--bg);
+    }
+    .final {
+      margin-left: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-strong);
     }
     .done #clear {
       display: none;
@@ -312,6 +321,7 @@ const groups = [
   import { cutoff, combos, grade, percentile, TOTAL_COMBOS } from "../data/hand-ranking";
 
   const TARGETS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+  const ROUNDS = 5;
 
   const $ = (id: string) => document.getElementById(id)!;
   const quiz = $("quiz");
@@ -328,7 +338,8 @@ const groups = [
   let target = 0;
   let done = false;
   let summary = "";
-  const scores: number[] = [];
+  let scores: number[] = [];
+  let upcoming: number[] = []; // targets left in this game
 
   function showPicked() {
     const picked = cells.filter(isPicked).reduce((sum, cell) => sum + combos(handOf(cell)), 0);
@@ -352,19 +363,32 @@ const groups = [
     showPicked();
   }
 
+  const average = () => Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length);
+
   function showTally() {
     const round = done ? scores.length : scores.length + 1;
-    const average = Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length);
-    $("tally").textContent = `Round ${round}` + (scores.length ? ` · average ${average}%` : "");
+    const over = done && round === ROUNDS;
+    $("tally").textContent =
+      `Round ${round} of ${ROUNDS}` + (scores.length && !over ? ` · average ${average()}%` : "");
+    $("final").textContent = over ? `Final score: ${average()}%` : "";
+    $("main").textContent = over ? "Play again" : done ? "Next" : "Check";
+  }
+
+  function newGame() {
+    scores = [];
+    const pool = [...TARGETS];
+    upcoming = Array.from(
+      { length: ROUNDS },
+      () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+    );
+    newRound();
   }
 
   function newRound() {
-    const others = TARGETS.filter((t) => t !== target);
-    target = others[Math.floor(Math.random() * others.length)];
+    target = upcoming.pop()!;
     done = false;
     quiz.classList.remove("done");
     $("target").textContent = String(target);
-    $("main").textContent = "Check";
     showTally();
     clear();
   }
@@ -385,10 +409,13 @@ const groups = [
     showTally();
     summary = `Score ${score}% · exact cutoff ${cutoff(target).percent.toFixed(1)}%`;
     $("status").textContent = summary;
-    $("main").textContent = "Next";
   }
 
-  $("main").addEventListener("click", () => (done ? newRound() : check()));
+  $("main").addEventListener("click", () => {
+    if (!done) check();
+    else if (upcoming.length) newRound();
+    else newGame();
+  });
   $("clear").addEventListener("click", clear);
 
   // A group adds all its hands, or removes them if they're all picked already.
@@ -464,5 +491,5 @@ const groups = [
     if (done && event.pointerType === "mouse") $("status").textContent = summary;
   });
 
-  newRound();
+  newGame();
 </script>
