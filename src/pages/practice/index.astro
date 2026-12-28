@@ -37,9 +37,6 @@ import { practiceSections } from "../../data/practice";
           <div class="feature-body">
             <span class="feature-num">{s.num}</span>
             <h2 class="feature-title">{s.title}</h2>
-            <span class="feature-arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
           </div>
         </a>
       ))
@@ -216,25 +213,7 @@ import { practiceSections } from "../../data/practice";
       font-size: clamp(1.7rem, 3.5vw, 2rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin: 0.35rem 0 1.5rem;
-    }
-    .feature-arrow {
-      margin-top: auto;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 9999px;
-      border: 1.5px solid currentColor;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-    }
-    .feature:hover .feature-arrow {
-      background: var(--text-strong);
-      color: var(--bg);
-      border-color: var(--text-strong);
-      transform: translateX(3px);
+      margin: 0.35rem 0 0;
     }
   </style>
 </Layout>
