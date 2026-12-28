@@ -1,0 +1,353 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { gridHands } from "../data/hand-ranking";
+---
+
+<Layout title="Top hands" description="Poker starting hand quiz" noindex>
+  <div class="quiz" id="quiz">
+    <header class="head">
+      <h1 class="prompt">Pick the top <span id="target">–</span>% of hands</h1>
+      <p class="tally" id="tally"></p>
+    </header>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="grid" id="grid" role="group" aria-label="Starting hands">
+      {
+        gridHands.map((hand, i) => (
+          <button type="button" class="cell" data-hand={hand} aria-pressed="false" tabindex={i === 0 ? 0 : -1}>
+            {hand}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="legend" id="legend">
+      <li><span class="key" data-result="hit"></span>Right</li>
+      <li><span class="key" data-result="missed"></span>Missed</li>
+      <li><span class="key" data-result="extra"></span>Too weak</li>
+      <li><span class="key" data-result="close"></span>Close call, not scored</li>
+    </ul>
+
+    <div class="actions">
+      <button type="button" class="btn btn-main" id="main">Check</button>
+      <button type="button" class="btn" id="clear">Clear</button>
+    </div>
+
+    <p class="note">
+      Hands are ranked by all-in equity against three random hands, the order PokerStove and Equilab use
+      for “top X%”. Percentages count combos: a pair is 6 of the 1,326 possible hands, a suited hand 4
+      and an offsuit hand 12. This is raw hand strength, not an opening chart.
+    </p>
+  </div>
+
+  <style>
+    .quiz {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding-top: 2rem;
+    }
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+    .prompt {
+      font-size: clamp(1.5rem, 6vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .tally,
+    .status {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .status {
+      color: var(--text);
+      min-height: 1.7em;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 2px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* Phones: use some of the page margin so the cells are easier to hit */
+    @media (max-width: 480px) {
+      .grid {
+        margin: 0 -1rem;
+      }
+    }
+    .quiz:not(.done) .grid {
+      touch-action: none; /* dragging paints hands instead of scrolling */
+    }
+
+    .cell,
+    .key {
+      --ok: light-dark(#2f7d51, #7fcf9f);
+      --bad: light-dark(#b23a22, #f0917c);
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: clamp(0.62rem, 2.3vw, 0.85rem);
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .cell:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+      z-index: 1;
+    }
+    .cell[aria-pressed="true"] {
+      background: var(--text-strong);
+      color: var(--bg);
+    }
+
+    .done .cell[aria-pressed] {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: default;
+    }
+    .done .cell[data-result="hit"],
+    .key[data-result="hit"] {
+      background: var(--ok);
+      color: var(--bg);
+    }
+    .done .cell[data-result="missed"],
+    .key[data-result="missed"] {
+      background: transparent;
+      border: 1.5px dashed var(--ok);
+      color: var(--ok);
+    }
+    .done .cell[data-result="extra"],
+    .key[data-result="extra"] {
+      background: var(--bad);
+      color: var(--bg);
+      text-decoration: line-through;
+    }
+    .done .cell[data-result="close"],
+    .key[data-result="close"] {
+      background: transparent;
+      border: 1.5px solid var(--text-muted);
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.1rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      visibility: hidden; /* keeps its space, so checking doesn't move the buttons */
+    }
+    .done .legend {
+      visibility: visible;
+    }
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .key {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.55rem 1.4rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--text-muted);
+    }
+    .btn-main,
+    .btn-main:hover {
+      background: var(--text-strong);
+      border-color: var(--text-strong);
+      color: var(--bg);
+    }
+    .done #clear {
+      display: none;
+    }
+
+    .note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+  </style>
+</Layout>
+
+<script>
+  import { cutoff, combos, grade, percentile, TOTAL_COMBOS } from "../data/hand-ranking";
+
+  const TARGETS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const quiz = $("quiz");
+  const grid = $("grid");
+  const cells = [...grid.querySelectorAll<HTMLButtonElement>(".cell")];
+  const handOf = (cell: HTMLElement) => cell.dataset.hand!;
+  const isPicked = (cell: HTMLElement) => cell.getAttribute("aria-pressed") === "true";
+
+  let target = 0;
+  let done = false;
+  let summary = "";
+  const scores: number[] = [];
+
+  function showPicked() {
+    const picked = cells.filter(isPicked).reduce((sum, cell) => sum + combos(handOf(cell)), 0);
+    $("status").textContent = `Picked ${((picked / TOTAL_COMBOS) * 100).toFixed(1)}%`;
+  }
+
+  function setPicked(cell: HTMLElement, picked: boolean) {
+    cell.setAttribute("aria-pressed", String(picked));
+    showPicked();
+  }
+
+  function clear() {
+    cells.forEach((cell) => {
+      cell.setAttribute("aria-pressed", "false");
+      cell.removeAttribute("data-result");
+      cell.removeAttribute("aria-label");
+    });
+    showPicked();
+  }
+
+  function showTally() {
+    const round = done ? scores.length : scores.length + 1;
+    const average = Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length);
+    $("tally").textContent = `Round ${round}` + (scores.length ? ` · average ${average}%` : "");
+  }
+
+  function newRound() {
+    const others = TARGETS.filter((t) => t !== target);
+    target = others[Math.floor(Math.random() * others.length)];
+    done = false;
+    quiz.classList.remove("done");
+    $("target").textContent = String(target);
+    $("main").textContent = "Check";
+    showTally();
+    clear();
+  }
+
+  function check() {
+    const { results, score } = grade(target, new Set(cells.filter(isPicked).map(handOf)));
+    done = true;
+    painting = null;
+    quiz.classList.add("done");
+    const words = { hit: "right", missed: "missed", extra: "too weak", close: "close call" };
+    cells.forEach((cell) => {
+      const result = results.get(handOf(cell));
+      if (!result) return;
+      cell.dataset.result = result;
+      cell.setAttribute("aria-label", `${handOf(cell)}, ${words[result]}`);
+    });
+    scores.push(score);
+    showTally();
+    summary = `Score ${score}% · exact cutoff ${cutoff(target).percent.toFixed(1)}%`;
+    $("status").textContent = summary;
+    $("main").textContent = "Next";
+  }
+
+  $("main").addEventListener("click", () => (done ? newRound() : check()));
+  $("clear").addEventListener("click", clear);
+
+  // Click a hand to toggle it, or drag to paint: the first cell decides whether
+  // the drag adds or removes.
+  let painting: boolean | null = null;
+  let last = { x: 0, y: 0 };
+
+  function paintAt(x: number, y: number) {
+    const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>(".cell");
+    if (cell && painting !== null && isPicked(cell) !== painting) setPicked(cell, painting);
+  }
+
+  grid.addEventListener("pointerdown", (event) => {
+    const cell = (event.target as HTMLElement).closest<HTMLElement>(".cell");
+    if (done || !cell || !event.isPrimary || event.button !== 0) return;
+    painting = !isPicked(cell);
+    last = { x: event.clientX, y: event.clientY };
+    setPicked(cell, painting);
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (painting === null || !event.isPrimary) return;
+    // Walk the line from the last point so a fast drag doesn't skip cells.
+    const dx = event.clientX - last.x;
+    const dy = event.clientY - last.y;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 8));
+    for (let i = 1; i <= steps; i++) paintAt(last.x + (dx * i) / steps, last.y + (dy * i) / steps);
+    last = { x: event.clientX, y: event.clientY };
+  });
+  for (const type of ["pointerup", "pointercancel"]) {
+    window.addEventListener(type, () => (painting = null));
+  }
+
+  // Keyboard and screen readers: these clicks have no pointer behind them.
+  grid.addEventListener("click", (event) => {
+    const cell = (event.target as HTMLElement).closest<HTMLElement>(".cell");
+    if (!done && cell && event.detail === 0) setPicked(cell, !isPicked(cell));
+  });
+  grid.addEventListener("keydown", (event) => {
+    const from = cells.indexOf(event.target as HTMLButtonElement);
+    const row = Math.floor(from / 13);
+    const col = from % 13;
+    const to: Record<string, [number, number]> = {
+      ArrowRight: [row, col + 1],
+      ArrowLeft: [row, col - 1],
+      ArrowDown: [row + 1, col],
+      ArrowUp: [row - 1, col],
+    };
+    const next = to[event.key];
+    if (from < 0 || !next) return;
+    event.preventDefault();
+    if (next.some((n) => n < 0 || n > 12)) return;
+    cells[from].tabIndex = -1;
+    const cell = cells[next[0] * 13 + next[1]];
+    cell.tabIndex = 0;
+    cell.focus();
+  });
+
+  // After checking, point at a hand (or tap it) to see where it ranks.
+  function describe(event: Event) {
+    const cell = (event.target as HTMLElement).closest<HTMLElement>(".cell");
+    if (done && cell) {
+      $("status").textContent = `${handOf(cell)} comes in at the top ${percentile(handOf(cell)).toFixed(1)}%`;
+    }
+  }
+  grid.addEventListener("pointerover", describe);
+  grid.addEventListener("focusin", describe);
+  grid.addEventListener("pointerleave", (event) => {
+    if (done && event.pointerType === "mouse") $("status").textContent = summary;
+  });
+
+  newRound();
+</script>
