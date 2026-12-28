@@ -5,7 +5,7 @@ export interface PracticeSection {
   num: string;
   title: string;
   tint: string; // card colour; mixed with the theme surface so it works in dark mode
-  cover: { src: string; album: string; artist: string };
+  art: { src: string; alt: string; bg: string }; // transparent drawing, and the colour behind it
 }
 
 export const practiceSections: PracticeSection[] = [
@@ -14,20 +14,20 @@ export const practiceSections: PracticeSection[] = [
     num: "01",
     title: "Keys transcriptions",
     tint: "#5b7fd6",
-    cover: { src: "/images/practice/kind-of-blue.jpg", album: "Kind of Blue", artist: "Miles Davis" },
+    art: { src: "/images/practice/piano.svg", alt: "Grand piano", bg: "#3d6fc4" },
   },
   {
     slug: "licks",
     num: "02",
     title: "Lick library",
     tint: "#c9a227",
-    cover: { src: "/images/practice/mingus-ah-um.jpg", album: "Mingus Ah Um", artist: "Charles Mingus" },
+    art: { src: "/images/practice/double-bass.svg", alt: "Double bass", bg: "#e2b23a" },
   },
   {
     slug: "exercises",
     num: "03",
     title: "Exercises",
     tint: "#3f8f86",
-    cover: { src: "/images/practice/a-love-supreme.jpg", album: "A Love Supreme", artist: "John Coltrane" },
+    art: { src: "/images/practice/saxophone.svg", alt: "Saxophone", bg: "#3f8f86" },
   },
 ];

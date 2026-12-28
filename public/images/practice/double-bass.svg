@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <title>Double bass</title>
+  <g transform="translate(218 199) rotate(9) scale(.93)">
+    <path d="M0,180V204" stroke="#2c2530" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10,-44C12,-20 53,-26 53,14C53,29 46,36 54,47C37,55 36,83 60,92C67,105 72,120 72,138C72,170 42,185 0,185C-42,185 -72,170 -72,138 C-72,120 -67,105 -60,92 C-36,83 -37,55 -54,47 C-46,36 -53,29 -53,14 C-53,-26 -12,-20 -10,-44Z" fill="#d9583b"/>
+    <path d="M0,-44H10C12,-20 53,-26 53,14C53,29 46,36 54,47C37,55 36,83 60,92C67,105 72,120 72,138C72,170 42,185 0,185Z" fill="#2c2530" opacity=".14"/>
+    <path d="M10,-44C12,-20 53,-26 53,14C53,29 46,36 54,47C37,55 36,83 60,92C67,105 72,120 72,138C72,170 42,185 0,185C-42,185 -72,170 -72,138 C-72,120 -67,105 -60,92 C-36,83 -37,55 -54,47 C-46,36 -53,29 -53,14 C-53,-26 -12,-20 -10,-44Z" stroke="#2c2530" stroke-width="1.6" opacity=".55" transform="translate(0 6.5) scale(.9)"/>
+    <path d="M22,60a3.5,3.5 0 1 1 6,3C22,72 38,84 32,97a3.5,3.5 0 1 1 -6,-3" stroke="#2c2530" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M22,60a3.5,3.5 0 1 1 6,3C22,72 38,84 32,97a3.5,3.5 0 1 1 -6,-3" stroke="#2c2530" stroke-width="3.6" stroke-linecap="round" transform="scale(-1 1)"/>
+    <path d="M-7,-150H7L10,-30H-10Z" fill="#a93f28"/>
+    <g fill="#2c2530" stroke="#2c2530"><path d="M0,-174H-15M0,-168H15M0,-161H-15M0,-155H15" stroke-width="2.6"/><ellipse cx="-18" cy="-174" rx="5" ry="3.6"/><ellipse cx="18" cy="-168" rx="5" ry="3.6"/><ellipse cx="-18" cy="-161" rx="5" ry="3.6"/><ellipse cx="18" cy="-155" rx="5" ry="3.6"/></g>
+    <path d="M-7,-146L-6,-180C-6,-198 12,-198 12,-186C12,-178 7,-176 7,-170V-146Z" fill="#a93f28"/>
+    <path d="M6,-186a3,3 0 1 0 -4,3" stroke="#fbf1e3" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-5.5,-148H5.5L11,42Q0,47 -11,42Z" fill="#2c2530"/>
+    <path d="M-17,99L-12,86Q0,81 12,86L17,99H9Q0,90 -9,99Z" fill="#fbf1e3"/>
+    <path d="M-8,110H8L13,158Q0,166 -13,158Z" fill="#2c2530"/>
+    <path d="M-3.1,-146L-9,88L-5.9,112M-1,-146L-3,88L-2,112M1,-146L3,88L2,112M3.1,-146L9,88L5.9,112" stroke="#fbf1e3" stroke-width="1.1"/>
+  </g>
+</svg>

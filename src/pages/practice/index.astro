@@ -7,18 +7,15 @@ import { practiceSections } from "../../data/practice";
   <section class="hero">
     <div class="hero-copy">
       <h1 class="hero-title">Practice</h1>
-      <p class="hero-sub">
-        A working notebook for the woodshed: transcriptions, licks, and the drills
-        that keep my hands honest.
-      </p>
+      <p class="hero-sub">A working notebook for the woodshed</p>
     </div>
 
     <div class="collage" aria-hidden="true">
-      <img class="tile" src="/images/practice/moanin.jpg" alt="" />
+      <img class="tile tile-red" src="/images/practice/saxophone.svg" alt="" />
       <span class="tile shape shape-circle"></span>
       <span class="tile shape shape-bars"></span>
       <span class="tile shape shape-quarter"></span>
-      <img class="tile" src="/images/practice/saxophone-colossus.jpg" alt="" />
+      <img class="tile tile-teal" src="/images/practice/double-bass.svg" alt="" />
       <span class="tile shape shape-half"></span>
     </div>
   </section>
@@ -32,24 +29,16 @@ import { practiceSections } from "../../data/practice";
           style={`--tint: ${s.tint}`}
         >
           <div class="feature-art">
-            <img src={s.cover.src} alt={`${s.cover.album} by ${s.cover.artist}`} loading="lazy" />
+            <img src={s.art.src} alt={s.art.alt} style={`background: ${s.art.bg}`} loading="lazy" />
           </div>
           <div class="feature-body">
             <span class="feature-num">{s.num}</span>
             <h2 class="feature-title">{s.title}</h2>
-            <span class="feature-arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
           </div>
         </a>
       ))
     }
   </section>
-
-  <p class="credits">
-    Cover art: <i>Moanin'</i>, <i>Saxophone Colossus</i>, <i>Kind of Blue</i>,
-    <i>Mingus Ah Um</i>, <i>A Love Supreme</i>. © their respective labels.
-  </p>
 
   <style>
     /* ---- Hero --------------------------------------------------------- */
@@ -81,7 +70,7 @@ import { practiceSections } from "../../data/practice";
       color: var(--text);
     }
 
-    /* Album covers + geometric shapes, in a tight 3×2 grid */
+    /* Instruments + geometric shapes, in a tight 3×2 grid */
     .collage {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -91,8 +80,13 @@ import { practiceSections } from "../../data/practice";
       width: 100%;
       aspect-ratio: 1;
       border-radius: 1.25rem;
-      object-fit: cover;
       display: block;
+    }
+    .tile-red {
+      background: #d9583b;
+    }
+    .tile-teal {
+      background: #3f8f86;
     }
     .shape {
       background: var(--surface-2);
@@ -103,7 +97,7 @@ import { practiceSections } from "../../data/practice";
       content: "";
       position: absolute;
     }
-    /* Colours lifted from the Mingus Ah Um cover (Lick library card) */
+    /* Same palette as the instrument drawings in public/images/practice */
     .shape-circle::after {
       inset: 18%;
       border-radius: 50%;
@@ -187,14 +181,13 @@ import { practiceSections } from "../../data/practice";
     .feature-art img {
       width: 100%;
       aspect-ratio: 1;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 1.1rem;
       display: block;
       transition: transform 0.5s ease;
     }
     .feature:not(.feature-wide) .feature-art img {
       aspect-ratio: 4 / 3;
-      object-position: top; /* keep the album title in frame */
     }
     .feature:hover .feature-art img {
       transform: scale(1.02);
@@ -217,31 +210,7 @@ import { practiceSections } from "../../data/practice";
       font-size: clamp(1.7rem, 3.5vw, 2rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin: 0.35rem 0 1.5rem;
-    }
-    .feature-arrow {
-      margin-top: auto;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 9999px;
-      border: 1.5px solid currentColor;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-    }
-    .feature:hover .feature-arrow {
-      background: var(--text-strong);
-      color: var(--bg);
-      border-color: var(--text-strong);
-      transform: translateX(3px);
-    }
-
-    .credits {
-      margin-top: 3rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      margin: 0.35rem 0 0;
     }
   </style>
 </Layout>
