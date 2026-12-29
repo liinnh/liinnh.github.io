@@ -1,0 +1,476 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Pinyin" description="Pinyin flashcards" noindex>
+  <div class="pinyin">
+    <h1 class="title">Pinyin flashcards</h1>
+
+    <div id="study" hidden>
+      <div class="filters">
+        <select class="pill" id="level" aria-label="Level"></select>
+        <select class="pill" id="lesson" aria-label="Lesson"></select>
+        <button type="button" class="pill" id="shuffle" aria-pressed="false">Shuffle</button>
+        <button type="button" class="pill" id="missed" aria-pressed="false"></button>
+      </div>
+
+      <p class="count" id="count"></p>
+
+      <div class="flash">
+        <p class="english" id="english"></p>
+        <p class="answer" id="answer" lang="zh-Latn-pinyin" aria-live="polite"></p>
+        <p class="hint" id="hint" aria-hidden="true">
+          <span class="for-touch">Tap to see the pinyin</span>
+          <span class="for-keys">Click or press space to see the pinyin</span>
+        </p>
+        <button type="button" id="flash" aria-label="Show the pinyin" aria-describedby="english"></button>
+      </div>
+
+      <div class="actions" id="grade">
+        <button type="button" class="btn" id="no">Missed it</button>
+        <button type="button" class="btn btn-main" id="yes">Knew it</button>
+      </div>
+      <div class="actions" id="finished">
+        <button type="button" class="btn btn-main" id="again"></button>
+        <button type="button" class="btn" id="restart"></button>
+      </div>
+      <p class="keys for-keys">Space to flip, ← missed it, → knew it</p>
+    </div>
+
+    <div class="file">
+      <p id="intro">
+        Open a CSV with english and pinyin columns. Add level and lesson columns to filter by them.
+        The file stays on this device.
+      </p>
+      <label class="btn" id="open">
+        <span id="open-label">Open CSV</span>
+        <input type="file" id="file" accept=".csv,text/csv" class="sr-only" />
+      </label>
+      <p class="message" id="message" role="status"></p>
+    </div>
+  </div>
+
+  <style>
+    .pinyin {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding-top: 2rem;
+    }
+    .title {
+      font-size: clamp(1.5rem, 6vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: 0.3rem 0.9rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem; /* any smaller and iOS zooms in on the selects */
+      font-weight: 500;
+      cursor: pointer;
+    }
+    /* The browser's own arrow sits too close to the rounded edge */
+    select.pill {
+      appearance: none;
+      padding-right: 2.1rem;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--text-muted) 50%);
+      background-position:
+        right 1.25rem center,
+        right 0.9rem center;
+      background-size: 0.35rem 0.35rem;
+      background-repeat: no-repeat;
+    }
+    .pill:hover {
+      border-color: var(--text-muted);
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--text-strong);
+      border-color: var(--text-strong);
+      color: var(--bg);
+    }
+    .pill:disabled {
+      opacity: 0.5;
+      cursor: default;
+      border-color: var(--border);
+    }
+
+    .count {
+      margin: 1rem 0 0.5rem;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flash {
+      position: relative;
+      display: grid;
+      grid-template: minmax(8.5rem, auto) minmax(8.5rem, auto) / minmax(0, 1fr);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+    }
+    /* The whole card is the button. The text sits under it, where screen readers can announce it. */
+    .flash button {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .flash button.flipped,
+    .flash button:disabled {
+      cursor: default;
+    }
+    .english,
+    .hint,
+    .answer {
+      display: grid;
+      place-content: center;
+      padding: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+    .english {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-strong);
+      text-wrap: balance;
+    }
+    .hint,
+    .answer {
+      grid-area: 2 / 1;
+    }
+    .hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .answer {
+      /* The site fonts have no ǎ, ǐ, ǒ or ǔ */
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+      line-height: 1.35;
+      color: var(--link);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    .actions .btn {
+      padding-inline: 0.5rem;
+    }
+    .actions.off {
+      visibility: hidden;
+    }
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn:hover {
+      border-color: var(--text-muted);
+    }
+    .btn-main,
+    .btn-main:hover {
+      background: var(--text-strong);
+      border-color: var(--text-strong);
+      color: var(--bg);
+    }
+    .flash button:focus-visible,
+    .btn:focus-visible,
+    .btn:focus-within:has(:focus-visible),
+    .pill:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    .keys {
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .for-keys {
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .for-keys {
+        display: block;
+      }
+      .for-touch {
+        display: none;
+      }
+    }
+
+    .file .btn {
+      display: inline-block;
+      margin-top: 1rem;
+    }
+    #study:not([hidden]) + .file {
+      margin-top: 2rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .message:not(:empty) {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+  </style>
+</Layout>
+
+<script>
+  import { readCards, type Card } from "../data/flashcards";
+
+  const $ = <T extends HTMLElement = HTMLButtonElement>(id: string) =>
+    document.getElementById(id) as T;
+  const level = $<HTMLSelectElement>("level");
+  const lesson = $<HTMLSelectElement>("lesson");
+  const file = $<HTMLInputElement>("file");
+  const flash = $("flash");
+
+  let cards: Card[] = [];
+  let missed = new Set<string>();
+  // The round being studied. Queue holds positions in cards, so a reload can pick it back up.
+  let round = { level: "", lesson: "", shuffle: false, missedOnly: false, queue: [] as number[], at: 0 };
+  let flipped = false;
+
+  const keyOf = (card: Card) => `${card.english}\t${card.pinyin}`;
+  const isMissed = (i: number) => missed.has(keyOf(cards[i]));
+  const finished = () => round.at >= round.queue.length;
+
+  function save(name: string, value: unknown) {
+    try {
+      localStorage.setItem(`pinyin-${name}`, JSON.stringify(value));
+      return true;
+    } catch {
+      return false; // storage is full or turned off
+    }
+  }
+  function load(name: string) {
+    try {
+      return JSON.parse(localStorage.getItem(`pinyin-${name}`) ?? "null");
+    } catch {
+      return null;
+    }
+  }
+
+  function forget(name: string) {
+    try {
+      localStorage.removeItem(`pinyin-${name}`);
+    } catch {
+      // nothing was saved to begin with
+    }
+  }
+
+  /** Every card the filters let through, with repeats across lessons left out. */
+  function inFilter() {
+    const seen = new Set<string>();
+    return [...cards.keys()].filter((i) => {
+      const card = cards[i];
+      if (round.level && card.level !== round.level) return false;
+      if (round.lesson && card.lesson !== round.lesson) return false;
+      return !seen.has(keyOf(card)) && !!seen.add(keyOf(card));
+    });
+  }
+
+  function order(queue: number[]) {
+    queue.sort((a, b) => a - b);
+    if (!round.shuffle) return queue;
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    return queue;
+  }
+
+  function start(missedOnly: boolean) {
+    round.missedOnly = missedOnly;
+    round.queue = order(inFilter().filter((i) => !missedOnly || isMissed(i)));
+    round.at = 0;
+    flipped = false;
+    show();
+  }
+
+  function fillSelect(select: HTMLSelectElement, name: string, values: string[], value: string) {
+    const sorted = [...new Set(values)]
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    const label = (v: string) => (/^\d+$/.test(v) ? `${name} ${v}` : v);
+    select.replaceChildren(
+      new Option(`All ${name.toLowerCase()}s`, ""),
+      ...sorted.map((v) => new Option(label(v), v)),
+    );
+    select.value = value;
+    select.hidden = !sorted.length;
+  }
+
+  function fillFilters() {
+    fillSelect(level, "Level", cards.map((card) => card.level), round.level);
+    const inLevel = cards.filter((card) => !round.level || card.level === round.level);
+    fillSelect(lesson, "Lesson", inLevel.map((card) => card.lesson), round.lesson);
+  }
+
+  function show() {
+    const total = round.queue.length;
+    const done = finished();
+    const card = cards[round.queue[round.at]];
+    const left = inFilter().filter(isMissed).length;
+    const missedNow = round.queue.filter(isMissed).length;
+
+    $("shuffle").setAttribute("aria-pressed", String(round.shuffle));
+    $("missed").setAttribute("aria-pressed", String(round.missedOnly));
+    $("missed").textContent = `Missed (${left})`;
+    $("missed").disabled = !left && !round.missedOnly;
+
+    $("count").textContent = done ? "Done" : `${round.at + 1} of ${total}`;
+    $("english").textContent = done ? `You knew ${total - missedNow} of ${total}` : card.english;
+    $("answer").textContent = flipped && !done ? card.pinyin : "";
+    $("hint").hidden = flipped || done;
+    flash.classList.toggle("flipped", flipped);
+    flash.disabled = done;
+
+    $("grade").hidden = done;
+    $("grade").classList.toggle("off", !flipped);
+    $("finished").hidden = !done;
+    $("again").hidden = !missedNow;
+    $("again").textContent = `Go over ${missedNow} missed`;
+    $("restart").textContent = round.missedOnly ? "All cards" : "Start over";
+    save("round", round);
+  }
+
+  function flip() {
+    if (flipped || finished()) return;
+    flipped = true;
+    show();
+  }
+
+  function grade(knew: boolean) {
+    if (!flipped || finished()) return;
+    const key = keyOf(cards[round.queue[round.at]]);
+    if (knew) missed.delete(key);
+    else missed.add(key);
+    save("missed", [...missed]);
+    round.at++;
+    flipped = false;
+    show();
+    // The button just used is gone, so keep the keyboard somewhere useful
+    const next = !finished() ? flash : $("again").hidden ? $("restart") : $("again");
+    next.focus({ preventScroll: true });
+  }
+
+  function showStudy() {
+    $("study").hidden = false;
+    $("intro").hidden = true;
+    $("open-label").textContent = "Open another CSV";
+    fillFilters();
+  }
+
+  flash.addEventListener("click", flip);
+  $("yes").addEventListener("click", () => grade(true));
+  $("no").addEventListener("click", () => grade(false));
+  for (const [id, missedOnly] of [["again", true], ["restart", false]] as const) {
+    $(id).addEventListener("click", () => {
+      start(missedOnly);
+      flash.focus({ preventScroll: true });
+    });
+  }
+  $("missed").addEventListener("click", () => start(!round.missedOnly));
+  $("shuffle").addEventListener("click", () => {
+    round.shuffle = !round.shuffle;
+    // Only the cards still to come move
+    round.queue = [...round.queue.slice(0, round.at), ...order(round.queue.slice(round.at))];
+    flipped = false;
+    show();
+  });
+  level.addEventListener("change", () => {
+    round.level = level.value;
+    round.lesson = "";
+    fillFilters();
+    start(false);
+  });
+  lesson.addEventListener("change", () => {
+    round.lesson = lesson.value;
+    start(false);
+  });
+
+  // After a mouse click or tap on a filter, space should flip the card, not press the filter again
+  let usedPointer = false;
+  window.addEventListener("pointerdown", () => (usedPointer = true), true);
+  window.addEventListener("keydown", () => (usedPointer = false), true);
+  for (const type of ["click", "change"]) {
+    document.querySelector(".filters")!.addEventListener(type, (event) => {
+      const target = event.target as HTMLElement;
+      if (usedPointer && (type === "change" || target.tagName === "BUTTON")) target.blur();
+    });
+  }
+
+  window.addEventListener("keydown", (event) => {
+    if (!cards.length || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement;
+    if (event.key === " " && (target === document.body || target === flash)) {
+      event.preventDefault();
+      flip();
+    } else if (flipped && target.tagName !== "SELECT") {
+      if (event.key === "ArrowRight") grade(true);
+      if (event.key === "ArrowLeft") grade(false);
+    }
+  });
+
+  file.addEventListener("change", async () => {
+    const picked = file.files?.[0];
+    if (!picked) return;
+    const notes: string[] = [];
+    try {
+      const read = readCards(await picked.text());
+      cards = read.cards;
+      if (read.skipped) {
+        notes.push(`Left out ${read.skipped} card${read.skipped === 1 ? "" : "s"} with a blank side.`);
+      }
+      if (!save("cards", cards)) {
+        forget("cards"); // or the last file would come back
+        notes.push("This browser couldn't save your cards, so you'll need to open the file again next time.");
+      }
+      round.level = "";
+      round.lesson = "";
+      showStudy();
+      start(false);
+    } catch (error) {
+      notes.push((error as Error).message);
+    }
+    $("message").textContent = notes.join(" ");
+    file.value = ""; // so the same file can be opened again
+    file.blur();
+  });
+
+  const savedCards = load("cards");
+  if (savedCards?.length) {
+    cards = savedCards;
+    missed = new Set(load("missed") ?? []);
+    const savedRound = load("round");
+    if (savedRound) round = savedRound;
+    showStudy();
+    if (round.queue.length && round.queue.every((i) => i < cards.length)) show();
+    else start(false);
+  }
+</script>
